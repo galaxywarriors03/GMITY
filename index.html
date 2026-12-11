@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GMITY | Global Intelligence</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:#e8edf8;font-family:Arial,sans-serif}
+header{padding:22px;background:#141d33;border-bottom:1px solid #293550}
+h1{margin:0;color:#54d6b0;letter-spacing:2px}
+header p{color:#aab6cc;font-size:13px}
+main{padding:18px;max-width:1100px;margin:auto}
+h2{font-size:19px;margin-top:25px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.card{background:#17223a;border:1px solid #293954;border-radius:12px;padding:16px}
+.card small{color:#aab6cc}
+.value{font-size:23px;font-weight:bold;margin-top:12px}
+.green{color:#54d6b0}
+.gold{color:#f3c969}
+.blue{color:#77aaff}
+button{background:#54d6b0;color:#08151a;border:0;border-radius:8px;padding:12px 17px;font-weight:bold;margin:5px 4px 5px 0}
+button.secondary{background:#293954;color:white}
+section{margin-bottom:25px}
+footer{text-align:center;color:#8290a9;padding:25px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>GMITY</h1>
+<p>GLOBAL MARKET INTELLIGENCE & TRADING</p>
+<span class="green">● SYSTEM ONLINE — DEMO MODE</span>
+</header>
+<main>
+<section>
+<h2>Global Market Overview</h2>
+<div class="grid">
+<div class="card"><small>Bitcoin (BTC)</small><div class="value">--</div><small>Live data pending</small></div>
+<div class="card"><small>Ethereum (ETH)</small><div class="value">--</div><small>Live data pending</small></div>
+<div class="card"><small>Gold (XAU/USD)</small><div class="value gold">--</div><small>Live data pending</small></div>
+<div class="card"><small>Global News</small><div class="value blue">Ready</div><small>Connection pending</small></div>
+</div>
+</section>
+
+<section>
+<h2>AI Intelligence Center</h2>
+<div class="card">
+<p>GMITY research engine</p>
+<p id="status" class="green">Waiting for your command.</p>
+<button onclick="analyze()">Run Market Analysis</button>
+<button class="secondary" onclick="reset()">Reset</button>
+</div>
+</section>
+
+<section>
+<h2>Trading Decision Center</h2>
+<div class="grid">
+<div class="card"><small>Crypto Agent</small><div class="value blue">READY</div><small>Simulation only</small></div>
+<div class="card"><small>Gold Agent</small><div class="value gold">READY</div><small>Simulation only</small></div>
+</div>
+</section>
+
+<section>
+<h2>Virtual Portfolio</h2>
+<div class="card">
+<small>Starting virtual balance</small>
+<div class="value green">$10,000.00</div>
+<p>No real money or live trades involved.</p>
+</div>
+</section>
+
+<section>
+<h2>Global Intelligence Reports</h2>
+<div class="card" id="reports">
+Waiting for the first analysis.
+</div>
+</section>
+</main>
+<footer>GMITY v1.0 | Global Intelligence Dashboard | Demonstration</footer>
+
+<script>
+function analyze(){
+ document.getElementById("status").textContent=
+ "Analysis request received. Live market data is not connected yet.";
+ document.getElementById("reports").textContent=
+ "GMITY is ready for its next development stage: connecting verified global news and market data.";
+}
+function reset(){
+ document.getElementById("status").textContent=
+ "Waiting for your command.";
+ document.getElementById("reports").textContent=
+ "Waiting for the first analysis.";
+}
+</script>
+</body>
+</html>
