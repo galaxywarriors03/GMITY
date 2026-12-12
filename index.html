@@ -257,7 +257,14 @@ async function refreshPrices(){
 
 refreshPrices();
 setInterval(refreshPrices,60000);
- 
+
+ function summarizeNews(title) {
+  if (!title) return "No headline available.";
+
+  return "News Brief: " + title +
+    ". This headline highlights a recent global development. " +
+    "Read the original article for full details and context.";
+}
 
 function categorizeNews(title) {
   const text = title.toLowerCase();
@@ -543,7 +550,13 @@ sentiment.style.fontSize = "13px";
       source.className = "muted";
       source.textContent = article.domain || "News source";
 
-      card.append(title, category, sentiment, source);
+      const summary = document.createElement("p");
+
+summary.textContent = summarizeNews(article.title || "");
+summary.style.color = "#cccccc";
+summary.style.fontSize = "13px";
+
+card.append(title, category, sentiment, summary, source);
       list.appendChild(card);
     });
    
