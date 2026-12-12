@@ -275,13 +275,16 @@ setInterval(refreshPrices,60000);
     return "Crypto Brief: The headline covers a cryptocurrency market development.";
   }
 
-  if (/gold|bullion|silver|xau/.test(text)) {
-    return "Gold & Metals Brief: The headline covers developments in precious metals.";
-  }
+  if (/gold rate|gold price|gold market|gold prices|bullion|silver rate|silver price|silver prices|xau|precious metal/.test(text)) {
+  return "Gold & Metals Brief: The headline covers developments in precious metals.";
+}
 
-  if (/inflation|interest rate|economy|gdp|trade deal/.test(text)) {
-    return "Economy Brief: The headline covers an economic or financial development.";
-  }
+  if (
+  /\b(inflation|interest rate|economy|gdp|trade deal)\b/.test(text) &&
+  !/\b(ufc|nhl|football|cricket|basketball|hockey|wrestling|sports|player|goalie|championship)\b/.test(text)
+) {
+  return "Economy Brief: The headline covers an economic or financial development.";
+}
 
   if (/war|sanction|conflict|election|diplomacy/.test(text)) {
     return "Global Affairs Brief: The headline covers an international development.";
