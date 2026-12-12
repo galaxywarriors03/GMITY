@@ -246,37 +246,26 @@ setInterval(refreshPrices,60000);
 function categorizeNews(title) {
   const text = title.toLowerCase();
 
-  if (/bitcoin|crypto|ethereum|blockchain|btc|eth/.test(text))
-    return "Crypto";
+  const crypto =
+    /bitcoin|cryptocurrency|ethereum|blockchain|btc|eth/.test(text);
 
-  if (/gold|bullion|xau|precious metal/.test(text))
-    return "Gold";
+  const gold =
+    /gold price|gold rate|gold market|bullion|xau|precious metal|gold prices/.test(text);
 
-  if (/inflation|interest rate|central bank|economy|gdp|recession/.test(text))
-    return "Economy";
+  const economy =
+    /inflation|interest rate|central bank|economy|gdp|recession|trade deal|forex|currency/.test(text);
 
-  if (/war|sanction|geopolitics|election|trade dispute|conflict/.test(text))
-    return "Geopolitics";
+  const geopolitics =
+    /war|sanction|geopolitics|election|trade dispute|conflict|diplomacy/.test(text);
 
-  return "General";
-}
+  const categories = [];
 
- function categorizeNews(title) {
-  const text = title.toLowerCase();
+  if (crypto) categories.push("Crypto");
+  if (gold) categories.push("Gold");
+  if (economy) categories.push("Economy");
+  if (geopolitics) categories.push("Geopolitics");
 
-  if (/bitcoin|crypto|ethereum|blockchain|btc|eth/.test(text))
-    return "Crypto";
-
-  if (/gold|bullion|xau|precious metal/.test(text))
-    return "Gold";
-
-  if (/inflation|interest rate|central bank|economy|gdp|recession/.test(text))
-    return "Economy";
-
-  if (/war|sanction|geopolitics|election|trade dispute|conflict/.test(text))
-    return "Geopolitics";
-
-  return "General";
+  return categories.length ? categories.join(" + ") : "General";
 }
  
 let lastNewsRequest = 0;
