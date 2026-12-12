@@ -69,7 +69,16 @@ Gold (XAU)
   <h3>News Intelligence Statistics</h3>
 
   <p>Total Articles: <strong id="statTotal">0</strong></p>
+<p>Economy: <strong id="statEconomy">0</strong></p>
 
+<p>Gold: <strong id="statGold">0</strong></p>
+
+<p>Crypto: <strong id="statCrypto">0</strong></p>
+
+<p>Geopolitics: <strong id="statGeopolitics">0</strong></p>
+
+<p>General: <strong id="statGeneral">0</strong></p>
+ 
   <p>Positive Sentiment: <strong id="statPositive">0%</strong></p>
 
   <p>Negative Sentiment: <strong id="statNegative">0%</strong></p>
@@ -465,6 +474,30 @@ articles.forEach(article => {
 
 document.getElementById("statTotal").textContent = total;
 
+   // Update category statistics
+
+let economyCount = 0;
+let goldCount = 0;
+let cryptoCount = 0;
+let geopoliticsCount = 0;
+let generalCount = 0;
+
+articles.forEach(article => {
+  const categories = categorizeNews(article.title || "");
+
+  if (categories.includes("Economy")) economyCount++;
+  if (categories.includes("Gold")) goldCount++;
+  if (categories.includes("Crypto")) cryptoCount++;
+  if (categories.includes("Geopolitics")) geopoliticsCount++;
+  if (categories === "General") generalCount++;
+});
+
+document.getElementById("statEconomy").textContent = economyCount;
+document.getElementById("statGold").textContent = goldCount;
+document.getElementById("statCrypto").textContent = cryptoCount;
+document.getElementById("statGeopolitics").textContent = geopoliticsCount;
+document.getElementById("statGeneral").textContent = generalCount;
+   
 document.getElementById("statPositive").textContent =
   total ? Math.round(positive / total * 100) + "%" : "0%";
 
