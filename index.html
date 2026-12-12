@@ -294,15 +294,16 @@ setInterval(refreshPrices,60000);
 function categorizeNews(title) {
   const text = title.toLowerCase();
 
-  const crypto =
-    /bitcoin|cryptocurrency|ethereum|blockchain|\bbtc\b|\beth\b/.test(text);
+ const crypto =
+  /\b(bitcoin|cryptocurrency|ethereum|blockchain|btc|eth)\b/.test(text);
 
 const gold =
   /\b(gold rate|gold price|gold market|gold prices|gold jewellery|gold jewelry|gold industry|gold and jewellery|gold and jewelry|gold and silver|silver rate|silver price|silver prices|bullion|xau|precious metal|yellow metal)\b/.test(text);
 
-   const economy =
-    /inflation|interest rate|central bank|economy|gdp|recession|trade deal|trade agreement|cepa|forex|currency|commodity market|investors|economic growth|\d+(\.\d+)?% growth/.test(text);
 
+const economy =
+  /\b(inflation|interest rate|central bank|economy|gdp|recession|trade deal|trade agreement|cepa|forex|currency|commodity market|investors|economic growth)\b/.test(text);
+ 
   const geopolitics =
     /war|sanction|geopolitics|election|trade dispute|conflict|diplomacy/.test(text);
 
