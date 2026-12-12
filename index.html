@@ -85,7 +85,13 @@ Waiting for the first analysis.
   <div class="card" id="newsHistory">
   <h3>News History</h3>
   <p id="historyStatus">No saved news history yet.</p>
-  <div id="historyList"></div>
+  <input
+  type="text"
+  id="historySearch"
+  placeholder="Search saved news..."
+  style="padding:10px; width:100%; box-sizing:border-box; margin-bottom:10px;"
+>
+   <div id="historyList"></div>
 </div>
 </div>
 </section>
@@ -320,6 +326,8 @@ function displayNewsHistory() {
   );
 
   const historyList = document.getElementById("historyList");
+  const historySearch = document.getElementById("historySearch");
+  const searchText = historySearch.value.toLowerCase();
   const historyStatus = document.getElementById("historyStatus");
 
   historyList.replaceChildren();
@@ -327,7 +335,12 @@ function displayNewsHistory() {
   historyStatus.textContent =
     "Saved Headlines: " + history.length;
 
-  history.slice(0, 20).forEach(article => {
+  history
+  .filter(article =>
+    (article.title || "").toLowerCase().includes(searchText)
+  )
+  .slice(0, 20)
+  .forEach(article => {
     const item = document.createElement("p");
     const link = document.createElement("a");
 
@@ -350,6 +363,10 @@ item.appendChild(details);
     historyList.appendChild(item);
   });
 }
+
+ document
+  .getElementById("historySearch")
+  .addEventListener("input", displayNewsHistory);
  
 let lastNewsRequest = 0;
 async function loadNews() {
