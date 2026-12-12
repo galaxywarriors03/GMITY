@@ -453,6 +453,24 @@ function applyNewsFilters() {
 filter.addEventListener("change", applyNewsFilters);
 sentimentFilter.addEventListener("change", applyNewsFilters);
 
+const categoryCounts = {
+  Economy: 0,
+  Gold: 0,
+  Crypto: 0,
+  Geopolitics: 0,
+  General: 0
+};
+
+articles.forEach(article => {
+  const categories = categorizeNews(article.title || "").split(" + ");
+
+  categories.forEach(category => {
+    if (categoryCounts[category] !== undefined) {
+      categoryCounts[category]++;
+    }
+  });
+});
+   
    const totalCount = articles.length;
 
 const positiveCount = articles.filter(article =>
