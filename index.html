@@ -485,6 +485,21 @@ const neutralCount = articles.filter(article =>
   analyzeSentiment(article.title || "") === "Neutral"
 ).length;
 
+   document.getElementById("economyCount").textContent =
+  "Economy: " + categoryCounts.Economy;
+
+document.getElementById("goldCount").textContent =
+  "Gold: " + categoryCounts.Gold;
+
+document.getElementById("cryptoCount").textContent =
+  "Crypto: " + categoryCounts.Crypto;
+
+document.getElementById("geopoliticsCount").textContent =
+  "Geopolitics: " + categoryCounts.Geopolitics;
+
+document.getElementById("generalCount").textContent =
+  "General: " + categoryCounts.General;
+   
 document.getElementById("totalNews").textContent =
   "Total Headlines: " + totalCount;
 
