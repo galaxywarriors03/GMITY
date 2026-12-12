@@ -229,7 +229,7 @@ async function refreshPrices(){
       money(data.xau.price) + "/g";
 
     document.getElementById("goldStatus").textContent =
-      "XAUS • USD per gram • " +
+      "XAUS • USD per troy ounce • " +
       (data.data_state?.status || "Status unknown");
   }catch(error){
     document.getElementById("goldStatus").textContent =
