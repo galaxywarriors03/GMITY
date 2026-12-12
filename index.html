@@ -297,10 +297,10 @@ function categorizeNews(title) {
   const crypto =
     /bitcoin|cryptocurrency|ethereum|blockchain|\bbtc\b|\beth\b/.test(text);
 
-  const gold =
-    /gold rate|gold price|gold market|gold prices|gold jewellery|gold jewelry|gold industry|gold and jewellery|gold and jewelry|gold and silver|silver rate|silver price|silver prices|bullion|xau|precious metal|gold over bitcoin|yellow metal/.test(text);
+const gold =
+  /\b(gold rate|gold price|gold market|gold prices|gold jewellery|gold jewelry|gold industry|gold and jewellery|gold and jewelry|gold and silver|silver rate|silver price|silver prices|bullion|xau|precious metal|yellow metal)\b/.test(text);
 
-  const economy =
+   const economy =
     /inflation|interest rate|central bank|economy|gdp|recession|trade deal|trade agreement|cepa|forex|currency|commodity market|investors|economic growth|\d+(\.\d+)?% growth/.test(text);
 
   const geopolitics =
