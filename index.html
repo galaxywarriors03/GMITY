@@ -156,33 +156,46 @@ async function refreshPrices(){
 refreshPrices();
 setInterval(refreshPrices,60000);
 
- function summarizeNews(title) {
+function summarizeNews(title) {
   if (!title) return "No headline available.";
 
   const text = title.toLowerCase();
 
-  if (/bitcoin|btc|ethereum|crypto/.test(text)) {
-    if (/down|falls|fell|drops|declines|lower/.test(text)) {
+  const hasCrypto =
+    /\b(bitcoin|btc|ethereum|eth|crypto|cryptocurrency)\b/.test(text);
+
+  const hasGold =
+    /\b(gold|silver|bullion|precious metals|xau)\b/.test(text);
+
+  const hasEconomy =
+    /\b(equity|stocks|stock market|nvidia|inflation|interest rate|economy|gdp|returns|asset|assets|sip)\b/.test(text);
+
+  const assetCount =
+    [hasCrypto, hasGold, hasEconomy].filter(Boolean).length;
+
+  if (assetCount > 1) {
+    return "Multi-Asset Brief: The headline covers developments across multiple financial asset categories.";
+  }
+
+  if (hasCrypto) {
+    if (/\b(down|falls|fell|drops|declines|lower)\b/.test(text)) {
       return "Crypto Brief: The headline reports a decline in cryptocurrency prices or activity.";
     }
 
-    if (/rises|rose|surges|gains|inflows/.test(text)) {
+    if (/\b(rises|rose|surges|gains|inflows)\b/.test(text)) {
       return "Crypto Brief: The headline reports positive cryptocurrency price or market activity.";
     }
 
     return "Crypto Brief: The headline covers a cryptocurrency market development.";
   }
 
-  if (/gold rate|gold price|gold market|gold prices|bullion|silver rate|silver price|silver prices|xau|precious metal/.test(text)) {
-  return "Gold & Metals Brief: The headline covers developments in precious metals.";
-}
+  if (hasGold) {
+    return "Gold & Metals Brief: The headline covers developments in precious metals.";
+  }
 
-  if (
-  /\b(inflation|interest rate|economy|gdp|trade deal)\b/.test(text) &&
-  !/\b(ufc|nhl|football|cricket|basketball|hockey|wrestling|sports|player|goalie|championship)\b/.test(text)
-) {
-  return "Economy Brief: The headline covers an economic or financial development.";
-}
+  if (hasEconomy) {
+    return "Economy Brief: The headline covers an economic or financial development.";
+  }
 
   if (/war|sanction|conflict|election|diplomacy/.test(text)) {
     return "Global Affairs Brief: The headline covers an international development.";
@@ -191,7 +204,7 @@ setInterval(refreshPrices,60000);
   return "General Brief: " + title +
     ". Read the original article for full details and context.";
 }
-
+ 
 function categorizeNews(title) {
   const text = title.toLowerCase();
 
