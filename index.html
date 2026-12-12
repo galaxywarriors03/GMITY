@@ -302,7 +302,8 @@ const gold =
 
 
 const economy =
-  /\b(inflation|interest rate|central bank|economy|gdp|recession|trade deal|trade agreement|cepa|forex|currency|commodity market|investors|economic growth)\b/.test(text);
+  /\b(inflation|interest rate|central bank|economy|gdp|recession|trade deal|trade agreement|cepa|forex|currency|commodity market|investors|economic growth)\b/.test(text) &&
+  !/\b(ufc|nhl|football|cricket|basketball|hockey|wrestling|sports|player|goalie|championship)\b/.test(text);
  
   const geopolitics =
     /war|sanction|geopolitics|election|trade dispute|conflict|diplomacy/.test(text);
