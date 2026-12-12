@@ -329,6 +329,21 @@ async function loadNews() {
 
     status.textContent = "Latest Global Headlines";
 
+const categorySummary = document.createElement("div");
+categorySummary.className = "card";
+categorySummary.style.marginTop = "12px";
+
+categorySummary.innerHTML = `
+  <h3>News Category Summary</h3>
+  <p id="economyCount">Economy: 0</p>
+  <p id="goldCount">Gold: 0</p>
+  <p id="cryptoCount">Crypto: 0</p>
+  <p id="geopoliticsCount">Geopolitics: 0</p>
+  <p id="generalCount">General: 0</p>
+`;
+
+list.appendChild(categorySummary);
+   
    const summary = document.createElement("div");
 summary.className = "card";
 summary.style.marginTop = "12px";
