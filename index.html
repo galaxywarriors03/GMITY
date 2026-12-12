@@ -172,8 +172,19 @@ function summarizeNews(title) {
 
   const assetCount =
     [hasCrypto, hasGold, hasEconomy].filter(Boolean).length;
+ 
+  const isSports =
+  /\b(ufc|nhl|football|cricket|basketball|hockey|wrestling|sports|player|goalie|championship|grappler)\b/.test(text);
 
-  if (assetCount > 1) {
+ if (isSports) {
+  return "General Brief: This headline covers a sports-related development.";
+}
+  
+ if (hasGold && hasEconomy && !hasCrypto) {
+  return "Gold & Economy Brief: The headline covers precious metals and related economic developments.";
+}
+ 
+ if (assetCount > 1) {
     return "Multi-Asset Brief: The headline covers developments across multiple financial asset categories.";
   }
 
