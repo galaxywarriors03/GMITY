@@ -506,7 +506,10 @@ document.getElementById("statGeneral").textContent = generalCount;
 
 const chartCanvas = document.getElementById("categoryChart");
 
-if (window.newsCategoryChart) {
+if (
+  window.newsCategoryChart &&
+  typeof window.newsCategoryChart.destroy === "function"
+) {
   window.newsCategoryChart.destroy();
 }
 
