@@ -261,9 +261,34 @@ setInterval(refreshPrices,60000);
  function summarizeNews(title) {
   if (!title) return "No headline available.";
 
-  return "News Brief: " + title +
-    ". This headline highlights a recent global development. " +
-    "Read the original article for full details and context.";
+  const text = title.toLowerCase();
+
+  if (/bitcoin|btc|ethereum|crypto/.test(text)) {
+    if (/down|falls|fell|drops|declines|lower/.test(text)) {
+      return "Crypto Brief: The headline reports a decline in cryptocurrency prices or activity.";
+    }
+
+    if (/rises|rose|surges|gains|inflows/.test(text)) {
+      return "Crypto Brief: The headline reports positive cryptocurrency price or market activity.";
+    }
+
+    return "Crypto Brief: The headline covers a cryptocurrency market development.";
+  }
+
+  if (/gold|bullion|silver|xau/.test(text)) {
+    return "Gold & Metals Brief: The headline covers developments in precious metals.";
+  }
+
+  if (/inflation|interest rate|economy|gdp|trade deal/.test(text)) {
+    return "Economy Brief: The headline covers an economic or financial development.";
+  }
+
+  if (/war|sanction|conflict|election|diplomacy/.test(text)) {
+    return "Global Affairs Brief: The headline covers an international development.";
+  }
+
+  return "General Brief: " + title +
+    ". Read the original article for full details and context.";
 }
 
 function categorizeNews(title) {
