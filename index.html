@@ -328,9 +328,9 @@ async function loadNews() {
     });
 
   } catch (error) {
-    status.textContent =
-      "News connection failed. Please refresh later.";
-  }
+  status.textContent =
+    "News error: " + error.message;
+}
 }
 
 loadNews();
