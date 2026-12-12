@@ -203,7 +203,7 @@ function categorizeNews(title) {
 
   const gold =
   /\b(gold|silver|bullion|precious metals|xau)\b/.test(text) &&
-  !/\b(ufc|nhl|football|cricket|basketball|hockey|wrestling|sports|player|goalie|championship)\b/.test(text);
+  !isSports;
  
   const economy =
     /\b(inflation|interest rate|central bank|economy|gdp|recession|trade deal|trade agreement|cepa|forex|currency|commodity|investors|economic growth|equity|stock market|stocks|returns|asset|assets|sip)\b/.test(text);
