@@ -384,7 +384,26 @@ async function loadNews() {
     }
 
     const data = await response.json();
-    const articles = data.articles || [];
+
+    const rawArticles = data.articles || [];
+
+const seenHeadlines = new Set();
+
+const articles = rawArticles.filter(article => {
+  const normalizedTitle = (article.title || "")
+    .toLowerCase()
+    .replace(/[^\w\s]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  if (!normalizedTitle || seenHeadlines.has(normalizedTitle)) {
+    return false;
+  }
+
+  seenHeadlines.add(normalizedTitle);
+  return true;
+});
+   
     saveNewsHistory(articles);
     displayNewsHistory();
 
