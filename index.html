@@ -337,7 +337,16 @@ function displayNewsHistory() {
     link.rel = "noopener noreferrer";
     link.style.color = "#54d6b0";
 
-    item.appendChild(link);
+    const details = document.createElement("small");
+
+details.textContent =
+  " | Category: " + categorizeNews(article.title || "") +
+  " | Sentiment: " + analyzeSentiment(article.title || "");
+
+details.style.color = "#f0c674";
+
+item.appendChild(link);
+item.appendChild(details);
     historyList.appendChild(item);
   });
 }
