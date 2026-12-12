@@ -312,7 +312,13 @@ async function loadNews() {
       source.className = "muted";
       source.textContent = article.domain || "News source";
 
-      const category = document.createElement("p"); category.textContent =   "Category: " + categorizeNews(article.title || "");  category.style.color = "#f0c674";  card.append(title, source, category);
+      const category = document.createElement("p");
+category.textContent =
+  "Category: " + categorizeNews(article.title || "");
+
+category.style.color = "#f0c674";
+
+card.append(title, source, category);
       list.appendChild(card);
     });
 
