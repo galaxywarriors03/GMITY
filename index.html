@@ -260,6 +260,7 @@ function analyzeSentiment(title) {
   return "Neutral";
 }
 
+
 function saveNewsHistory(articles) {
   const existingHistory = JSON.parse(
     localStorage.getItem("gmityNewsHistory") || "[]"
@@ -270,20 +271,29 @@ function saveNewsHistory(articles) {
     ...existingHistory
   ];
 
-  const uniqueHistory = Array.from(
-    new Map(
-      combinedHistory.map(article => [
-        article.url,
-        article
-      ])
-    ).values()
-  );
+  const seenHeadlines = new Set();
+
+  const uniqueHistory = combinedHistory.filter(article => {
+    const normalizedTitle = (article.title || "")
+      .toLowerCase()
+      .replace(/[^\w\s]/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+
+    if (!normalizedTitle || seenHeadlines.has(normalizedTitle)) {
+      return false;
+    }
+
+    seenHeadlines.add(normalizedTitle);
+    return true;
+  });
 
   localStorage.setItem(
     "gmityNewsHistory",
     JSON.stringify(uniqueHistory.slice(0, 100))
   );
 }
+
 
  function clearNewsHistory() {
   const confirmClear = confirm(
