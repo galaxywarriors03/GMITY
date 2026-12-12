@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -330,11 +329,31 @@ async function loadNews() {
 
     status.textContent = "Latest Global Headlines";
 
+const filter = document.createElement("select");
+
+filter.innerHTML = `
+  <option value="All">All Categories</option>
+  <option value="Economy">Economy</option>
+  <option value="Gold">Gold</option>
+  <option value="Crypto">Crypto</option>
+  <option value="Geopolitics">Geopolitics</option>
+  <option value="General">General</option>
+`;
+
+filter.style.padding = "10px";
+filter.style.marginTop = "10px";
+filter.style.marginBottom = "10px";
+filter.style.borderRadius = "6px";
+
+list.appendChild(filter);
+   
     articles.forEach(article => {
       const card = document.createElement("div");
       card.className = "card";
       card.style.marginTop = "12px";
-
+     
+card.dataset.category = categorizeNews(article.title || "");
+     
       const title = document.createElement("a");
       title.textContent = article.title || "News article";
       title.href = article.url;
@@ -363,6 +382,19 @@ sentiment.style.fontSize = "13px";
       card.append(title, category, sentiment, source);
       list.appendChild(card);
     });
+   
+filter.addEventListener("change", () => {
+  const selected = filter.value;
+
+  list.querySelectorAll(".card").forEach(card => {
+    const categories = card.dataset.category.split(" + ");
+
+    card.style.display =
+      selected === "All" || categories.includes(selected)
+        ? ""
+        : "none";
+  });
+});
 
   } catch (error) {
   status.textContent =
@@ -374,4 +406,3 @@ loadNews();
 </script>
 </body>
 </html>
-
