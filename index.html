@@ -297,7 +297,9 @@ async function loadNews() {
       throw new Error("News service unavailable");
     }
 
-    const data = await response.json();
+    const responseText = await response.text();
+console.log("News server response:", responseText);
+const data = JSON.parse(responseText);
     const articles = data.articles || [];
 
     if (articles.length === 0) {
