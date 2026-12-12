@@ -419,7 +419,8 @@ function applyNewsFilters() {
   const selectedSentiment = sentimentFilter.value;
 
   list.querySelectorAll(".card").forEach(card => {
-    const categories = card.dataset.category.split(" + ");
+    const categories = (card.dataset.category || "").split(" + ");
+    const sentiment = card.dataset.sentiment || "Neutral";
 
     const categoryMatch =
       selectedCategory === "All" ||
@@ -427,12 +428,15 @@ function applyNewsFilters() {
 
     const sentimentMatch =
       selectedSentiment === "All" ||
-      card.dataset.sentiment === selectedSentiment;
+      sentiment === selectedSentiment;
 
     card.style.display =
       categoryMatch && sentimentMatch ? "" : "none";
   });
 }
+
+filter.addEventListener("change", applyNewsFilters);
+sentimentFilter.addEventListener("change", applyNewsFilters);
 
    const totalCount = articles.length;
 
@@ -459,9 +463,7 @@ document.getElementById("negativeNews").textContent =
 
 document.getElementById("neutralNews").textContent =
   "Neutral: " + neutralCount;
-   
-filter.addEventListener("change", applyNewsFilters);
-sentimentFilter.addEventListener("change", applyNewsFilters);
+
 
   } catch (error) {
   status.textContent =
