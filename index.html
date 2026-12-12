@@ -413,6 +413,7 @@ card.dataset.category = categorizeNews(article.title || "");
      
       const title = document.createElement("a");
       title.textContent = article.title || "News article";
+    card.dataset.title = (article.title || "").toLowerCase();
       title.href = article.url;
       title.target = "_blank";
       title.rel = "noopener noreferrer";
@@ -457,11 +458,9 @@ function applyNewsFilters() {
       sentiment === selectedSentiment;
 
     const searchText = newsSearch.value.toLowerCase();
-
-const headline = card.textContent.toLowerCase();
-
+const headline = card.dataset.title || "";
 const searchMatch = headline.includes(searchText);
-
+   
 card.style.display =
   categoryMatch && sentimentMatch && searchMatch
     ? ""
