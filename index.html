@@ -218,21 +218,23 @@ function summarizeNews(title) {
     ". Read the original article for full details and context.";
 }
  
+
 function categorizeNews(title) {
-  const text = title.toLowerCase();
+  const text = (title || "").toLowerCase();
 
   const isSports =
-    /\b(ufc|nhl|football|cricket|basketball|hockey|wrestling|sports|player|goalie|championship)\b/.test(text);
+    /\b(ufc|nhl|football|cricket|basketball|hockey|wrestling|sports|player|goalie|championship|horse racing)\b/.test(text);
 
   const crypto =
     /\b(bitcoin|cryptocurrency|ethereum|blockchain|btc|eth|crypto)\b/.test(text);
 
   const gold =
-  /\b(bullion|precious metals|xau|gold price|gold prices|gold rate|gold rates|gold market|gold forecast|silver price|silver prices|silver rate|silver rates)\b/.test(text) &&
-  !isSports;
- 
+    /\b(gold|silver|bullion|precious metals|xau)\b/.test(text) &&
+    !isSports &&
+    !/\b(gold standard|gold cup|championship gold)\b/.test(text);
+
   const economy =
-    /\b(inflation|interest rate|central bank|economy|gdp|recession|trade deal|trade agreement|cepa|forex|currency|commodity|investors|economic growth|equity|stock market|stocks|returns|asset|assets|sip)\b/.test(text);
+    /\b(inflation|interest rate|central bank|economy|gdp|recession|trade deal|trade agreement|cepa|forex|currency|commodity|investors|economic growth|equity|stock market|stocks|returns|asset|assets|sip|nvidia)\b/.test(text);
 
   const geopolitics =
     /\b(war|sanction|geopolitics|election|trade dispute|conflict|diplomacy)\b/.test(text);
@@ -246,6 +248,7 @@ function categorizeNews(title) {
 
   return categories.length ? categories.join(" + ") : "General";
 }
+
  
 function analyzeSentiment(title) {
   const text = title.toLowerCase();
