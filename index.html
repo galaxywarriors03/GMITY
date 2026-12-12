@@ -382,7 +382,8 @@ list.appendChild(sentimentFilter);
       card.style.marginTop = "12px";
      
 card.dataset.category = categorizeNews(article.title || "");
-     card.dataset.sentiment = analyzeSentiment(article.title || "");
+     const sentimentValue = analyzeSentiment(article.title || "");
+     card.dataset.sentiment = sentimentValue;
      
       const title = document.createElement("a");
       title.textContent = article.title || "News article";
@@ -433,6 +434,32 @@ function applyNewsFilters() {
   });
 }
 
+   const totalCount = articles.length;
+
+const positiveCount = articles.filter(article =>
+  analyzeSentiment(article.title || "") === "Positive"
+).length;
+
+const negativeCount = articles.filter(article =>
+  analyzeSentiment(article.title || "") === "Negative"
+).length;
+
+const neutralCount = articles.filter(article =>
+  analyzeSentiment(article.title || "") === "Neutral"
+).length;
+
+document.getElementById("totalNews").textContent =
+  "Total Headlines: " + totalCount;
+
+document.getElementById("positiveNews").textContent =
+  "Positive: " + positiveCount;
+
+document.getElementById("negativeNews").textContent =
+  "Negative: " + negativeCount;
+
+document.getElementById("neutralNews").textContent =
+  "Neutral: " + neutralCount;
+   
 filter.addEventListener("change", applyNewsFilters);
 sentimentFilter.addEventListener("change", applyNewsFilters);
 
