@@ -174,7 +174,9 @@ function summarizeNews(title) {
     [hasCrypto, hasGold, hasEconomy].filter(Boolean).length;
  
   const isSports =
-  /\b(ufc|nhl|football|cricket|basketball|hockey|wrestling|sports|player|goalie|championship|grappler)\b/.test(text);
+  /\b(ufc|nhl|football|basketball|hockey|wrestling|sports|goalie|grappler)\b/.test(text) ||
+  /\b(cricket|championship)\b/.test(text) &&
+  /\b(match|tournament|team|league|player|world cup|score|wicket|innings)\b/.test(text);
 
  if (isSports) {
   return "General Brief: This headline covers a sports-related development.";
