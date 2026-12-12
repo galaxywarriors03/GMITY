@@ -80,10 +80,10 @@ Waiting for the first analysis.
 <section>
   <h2>Global News Intelligence</h2>
   <div class="card">
-    <p id="newsStatus">Loading global news...</p>
-    <button onclick="loadNews()">Refresh News</button>
-    <div id="newsList"></div>
-  </div>
+  <p id="newsStatus">Loading global news...</p>
+  <button onclick="loadNews()">Refresh News</button>
+  <div id="newsList"></div>
+</div>
 </section>
 
 </main>
@@ -312,13 +312,7 @@ async function loadNews() {
       source.className = "muted";
       source.textContent = article.domain || "News source";
 
-      const category = document.createElement("p");
-category.textContent =
-  "Category: " + categorizeNews(article.title || "");
-
-category.style.color = "#f0c674";
-
-card.append(title, source);
+      card.append(title, source);
       list.appendChild(card);
     });
 
