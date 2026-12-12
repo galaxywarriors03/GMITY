@@ -329,6 +329,19 @@ async function loadNews() {
 
     status.textContent = "Latest Global Headlines";
 
+   const summary = document.createElement("div");
+summary.className = "card";
+summary.style.marginTop = "12px";
+summary.innerHTML = `
+  <h3>News Sentiment Summary</h3>
+  <p id="totalNews">Total Headlines: 0</p>
+  <p id="positiveNews">Positive: 0</p>
+  <p id="negativeNews">Negative: 0</p>
+  <p id="neutralNews">Neutral: 0</p>
+`;
+
+list.appendChild(summary);
+   
 const filter = document.createElement("select");
 
 filter.innerHTML = `
