@@ -346,6 +346,22 @@ filter.style.marginBottom = "10px";
 filter.style.borderRadius = "6px";
 
 list.appendChild(filter);
+
+ const sentimentFilter = document.createElement("select");
+
+sentimentFilter.innerHTML = `
+  <option value="All">All Sentiments</option>
+  <option value="Positive">Positive</option>
+  <option value="Negative">Negative</option>
+  <option value="Neutral">Neutral</option>
+`;
+
+sentimentFilter.style.padding = "10px";
+sentimentFilter.style.margin = "10px 0";
+sentimentFilter.style.borderRadius = "6px";
+
+list.appendChild(sentimentFilter);
+
    
     articles.forEach(article => {
       const card = document.createElement("div");
@@ -353,6 +369,7 @@ list.appendChild(filter);
       card.style.marginTop = "12px";
      
 card.dataset.category = categorizeNews(article.title || "");
+     card.dataset.sentiment = analyzeSentiment(article.title || "");
      
       const title = document.createElement("a");
       title.textContent = article.title || "News article";
@@ -383,18 +400,28 @@ sentiment.style.fontSize = "13px";
       list.appendChild(card);
     });
    
-filter.addEventListener("change", () => {
-  const selected = filter.value;
+function applyNewsFilters() {
+  const selectedCategory = filter.value;
+  const selectedSentiment = sentimentFilter.value;
 
   list.querySelectorAll(".card").forEach(card => {
     const categories = card.dataset.category.split(" + ");
 
+    const categoryMatch =
+      selectedCategory === "All" ||
+      categories.includes(selectedCategory);
+
+    const sentimentMatch =
+      selectedSentiment === "All" ||
+      card.dataset.sentiment === selectedSentiment;
+
     card.style.display =
-      selected === "All" || categories.includes(selected)
-        ? ""
-        : "none";
+      categoryMatch && sentimentMatch ? "" : "none";
   });
-});
+}
+
+filter.addEventListener("change", applyNewsFilters);
+sentimentFilter.addEventListener("change", applyNewsFilters);
 
   } catch (error) {
   status.textContent =
