@@ -226,7 +226,7 @@ async function refreshPrices(){
       throw new Error("Gold price missing");
 
     document.getElementById("gold").textContent =
-    money(data.xau.price) + "/oz";
+    money(data.xau.price);
 
     document.getElementById("goldStatus").textContent =
       "XAUS • USD per troy ounce • " +
