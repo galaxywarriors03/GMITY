@@ -202,8 +202,9 @@ function categorizeNews(title) {
     /\b(bitcoin|cryptocurrency|ethereum|blockchain|btc|eth|crypto)\b/.test(text);
 
   const gold =
-  /\b(gold rate|gold price|gold market|gold prices|gold jewellery|gold jewelry|gold industry|gold and jewellery|gold and jewelry|gold and silver|silver rate|silver price|silver prices|bullion|precious metals|xau|yellow metal)\b/.test(text);
-  
+  /\b(gold|silver|bullion|precious metals|xau)\b/.test(text) &&
+  !/\b(ufc|nhl|football|cricket|basketball|hockey|wrestling|sports|player|goalie|championship)\b/.test(text);
+ 
   const economy =
     /\b(inflation|interest rate|central bank|economy|gdp|recession|trade deal|trade agreement|cepa|forex|currency|commodity|investors|economic growth|equity|stock market|stocks|returns|asset|assets|sip)\b/.test(text);
 
