@@ -313,6 +313,34 @@ function saveNewsHistory(articles) {
     JSON.stringify(uniqueHistory.slice(0, 100))
   );
 }
+
+function displayNewsHistory() {
+  const history = JSON.parse(
+    localStorage.getItem("gmityNewsHistory") || "[]"
+  );
+
+  const historyList = document.getElementById("historyList");
+  const historyStatus = document.getElementById("historyStatus");
+
+  historyList.replaceChildren();
+
+  historyStatus.textContent =
+    "Saved Headlines: " + history.length;
+
+  history.slice(0, 20).forEach(article => {
+    const item = document.createElement("p");
+    const link = document.createElement("a");
+
+    link.textContent = article.title || "News article";
+    link.href = article.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.style.color = "#54d6b0";
+
+    item.appendChild(link);
+    historyList.appendChild(item);
+  });
+}
  
 let lastNewsRequest = 0;
 async function loadNews() {
@@ -350,6 +378,8 @@ async function loadNews() {
 
     const data = await response.json();
     const articles = data.articles || [];
+    saveNewsHistory(articles);
+    displayNewsHistory();
 
     if (articles.length === 0) {
       status.textContent = "No news found. Try again later.";
