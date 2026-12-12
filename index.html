@@ -261,7 +261,18 @@ function categorizeNews(title) {
   return "General";
 }
 
+let lastNewsRequest = 0;
+
 async function loadNews() {
+  const now = Date.now();
+
+  if (now - lastNewsRequest < 10000) {
+    document.getElementById("newsStatus").textContent =
+      "Please wait before refreshing news again.";
+    return;
+  }
+
+  lastNewsRequest = now;
   const status = document.getElementById("newsStatus");
   const list = document.getElementById("newsList");
 
