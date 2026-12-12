@@ -456,13 +456,22 @@ function applyNewsFilters() {
       selectedSentiment === "All" ||
       sentiment === selectedSentiment;
 
-    card.style.display =
-      categoryMatch && sentimentMatch ? "" : "none";
+    const searchText = newsSearch.value.toLowerCase();
+
+const headline = card.textContent.toLowerCase();
+
+const searchMatch = headline.includes(searchText);
+
+card.style.display =
+  categoryMatch && sentimentMatch && searchMatch
+    ? ""
+    : "none";
   });
 }
 
 filter.addEventListener("change", applyNewsFilters);
 sentimentFilter.addEventListener("change", applyNewsFilters);
+newsSearch.addEventListener("input", applyNewsFilters);
 
 const categoryCounts = {
   Economy: 0,
