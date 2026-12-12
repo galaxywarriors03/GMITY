@@ -261,8 +261,25 @@ function categorizeNews(title) {
   return "General";
 }
 
-let lastNewsRequest = 0;
+ function categorizeNews(title) {
+  const text = title.toLowerCase();
 
+  if (/bitcoin|crypto|ethereum|blockchain|btc|eth/.test(text))
+    return "Crypto";
+
+  if (/gold|bullion|xau|precious metal/.test(text))
+    return "Gold";
+
+  if (/inflation|interest rate|central bank|economy|gdp|recession/.test(text))
+    return "Economy";
+
+  if (/war|sanction|geopolitics|election|trade dispute|conflict/.test(text))
+    return "Geopolitics";
+
+  return "General";
+}
+ 
+let lastNewsRequest = 0;
 async function loadNews() {
   const now = Date.now();
 
@@ -318,6 +335,13 @@ async function loadNews() {
       title.rel = "noopener noreferrer";
       title.style.color = "#54d6b0";
 
+     const category = document.createElement("p");
+category.textContent =
+  "Category: " + categorizeNews(article.title || "");
+
+category.style.color = "#f0c674";
+category.style.fontSize = "13px";
+     
       const source = document.createElement("p");
       source.className = "muted";
       source.textContent = article.domain || "News source";
