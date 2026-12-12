@@ -228,7 +228,7 @@ function categorizeNews(title) {
     /\b(bitcoin|cryptocurrency|ethereum|blockchain|btc|eth|crypto)\b/.test(text);
 
   const gold =
-  /\b(gold|silver|bullion|precious metals|xau)\b/.test(text) &&
+  /\b(bullion|precious metals|xau|gold price|gold prices|gold rate|gold rates|gold market|gold forecast|silver price|silver prices|silver rate|silver rates)\b/.test(text) &&
   !isSports;
  
   const economy =
