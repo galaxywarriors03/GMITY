@@ -63,7 +63,25 @@ Gold (XAU)
 </div>
 
 <div class="card" id="newsHistory">
-  <h3>News History</h3>
+  
+ 
+<div class="card" id="newsStatistics">
+  <h3>News Intelligence Statistics</h3>
+
+  <p>Total Articles: <strong id="statTotal">0</strong></p>
+
+  <p>Positive Sentiment: <strong id="statPositive">0%</strong></p>
+
+  <p>Negative Sentiment: <strong id="statNegative">0%</strong></p>
+
+  <p>Neutral Sentiment: <strong id="statNeutral">0%</strong></p>
+
+  <p>Last Successful Update:
+    <strong id="statLastUpdate">Waiting for news...</strong>
+  </p>
+</div>
+
+ <h3>News History</h3>
   <p id="historyStatus">No saved news history yet.</p>
   <input
     type="text"
@@ -429,6 +447,36 @@ const articles = rawArticles.filter(article => {
 
     status.textContent = "Latest Global Headlines";
 
+// Update News Intelligence Statistics
+
+const total = articles.length;
+
+let positive = 0;
+let negative = 0;
+let neutral = 0;
+
+articles.forEach(article => {
+  const sentiment = analyzeSentiment(article.title || "");
+
+  if (sentiment === "Positive") positive++;
+  else if (sentiment === "Negative") negative++;
+  else neutral++;
+});
+
+document.getElementById("statTotal").textContent = total;
+
+document.getElementById("statPositive").textContent =
+  total ? Math.round(positive / total * 100) + "%" : "0%";
+
+document.getElementById("statNegative").textContent =
+  total ? Math.round(negative / total * 100) + "%" : "0%";
+
+document.getElementById("statNeutral").textContent =
+  total ? Math.round(neutral / total * 100) + "%" : "0%";
+
+document.getElementById("statLastUpdate").textContent =
+  new Date().toLocaleString();
+   
 const categorySummary = document.createElement("div");
 categorySummary.className = "card";
 categorySummary.style.marginTop = "12px";
