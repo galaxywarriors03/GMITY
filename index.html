@@ -22,6 +22,7 @@ h2{font-size:19px;margin-top:28px}
 button{background:#54d6b0;border:0;border-radius:7px;padding:12px;font-weight:bold}
 footer{text-align:center;padding:25px;color:#8290a9;font-size:12px}
 </style>
+ <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
 <header>
@@ -88,6 +89,10 @@ Gold (XAU)
   <p>Last Successful Update:
     <strong id="statLastUpdate">Waiting for news...</strong>
   </p>
+ </div>
+<div class="card" id="newsCategoryChart">
+  <h3>News Category Distribution</h3>
+  <canvas id="categoryChart"></canvas>
 </div>
 
  <h3>News History</h3>
@@ -497,7 +502,56 @@ document.getElementById("statGold").textContent = goldCount;
 document.getElementById("statCrypto").textContent = cryptoCount;
 document.getElementById("statGeopolitics").textContent = geopoliticsCount;
 document.getElementById("statGeneral").textContent = generalCount;
-   
+   // Create or update News Category Chart
+
+const chartCanvas = document.getElementById("categoryChart");
+
+if (window.newsCategoryChart) {
+  window.newsCategoryChart.destroy();
+}
+
+window.newsCategoryChart = new Chart(chartCanvas, {
+  type: "doughnut",
+
+  data: {
+    labels: [
+      "Economy",
+      "Gold",
+      "Crypto",
+      "Geopolitics",
+      "General"
+    ],
+
+    datasets: [{
+      data: [
+        economyCount,
+        goldCount,
+        cryptoCount,
+        geopoliticsCount,
+        generalCount
+      ],
+
+      backgroundColor: [
+        "#36A2EB",
+        "#FFD700",
+        "#9966FF",
+        "#FF6384",
+        "#A0A0A0"
+      ],
+
+      borderWidth: 2
+    }]
+  },
+
+  options: {
+    responsive: true,
+    plugins: {
+      legend: {
+        position: "bottom"
+      }
+    }
+  }
+});
 document.getElementById("statPositive").textContent =
   total ? Math.round(positive / total * 100) + "%" : "0%";
 
