@@ -270,6 +270,22 @@ function categorizeNews(title) {
 }
 
  
+function analyzeSentiment(title) {
+  const text = title.toLowerCase();
+
+  const positive =
+    /rises|rose|surges|gains|growth|record high|recovery|rally|profit|success|agreement|improves|positive/.test(text);
+
+  const negative =
+    /falls|fell|drops|dropped|declines|crash|loss|losses|tanks|crisis|recession|war|conflict|inflation|weakens|negative/.test(text);
+
+  if (positive && !negative) return "Positive";
+  if (negative && !positive) return "Negative";
+
+  return "Neutral";
+}
+
+ 
 let lastNewsRequest = 0;
 async function loadNews() {
   const now = Date.now();
@@ -332,12 +348,19 @@ category.textContent =
 
 category.style.color = "#f0c674";
 category.style.fontSize = "13px";
+
+const sentiment = document.createElement("p");
+sentiment.textContent =
+  "Sentiment: " + analyzeSentiment(article.title || "");
+
+sentiment.style.color = "#54d6b0";
+sentiment.style.fontSize = "13px";
      
       const source = document.createElement("p");
       source.className = "muted";
       source.textContent = article.domain || "News source";
 
-      card.append(title, category, source);
+      card.append(title, category, sentiment, source);
       list.appendChild(card);
     });
 
