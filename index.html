@@ -82,6 +82,11 @@ Waiting for the first analysis.
   <p id="newsStatus">Loading global news...</p>
   <button onclick="loadNews()">Refresh News</button>
   <div id="newsList"></div>
+  <div class="card" id="newsHistory">
+  <h3>News History</h3>
+  <p id="historyStatus">No saved news history yet.</p>
+  <div id="historyList"></div>
+</div>
 </div>
 </section>
 
@@ -284,6 +289,30 @@ function analyzeSentiment(title) {
   return "Neutral";
 }
 
+function saveNewsHistory(articles) {
+  const existingHistory = JSON.parse(
+    localStorage.getItem("gmityNewsHistory") || "[]"
+  );
+
+  const combinedHistory = [
+    ...articles,
+    ...existingHistory
+  ];
+
+  const uniqueHistory = Array.from(
+    new Map(
+      combinedHistory.map(article => [
+        article.url,
+        article
+      ])
+    ).values()
+  );
+
+  localStorage.setItem(
+    "gmityNewsHistory",
+    JSON.stringify(uniqueHistory.slice(0, 100))
+  );
+}
  
 let lastNewsRequest = 0;
 async function loadNews() {
