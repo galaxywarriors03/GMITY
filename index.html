@@ -390,8 +390,19 @@ sentimentFilter.style.borderRadius = "6px";
 
 list.appendChild(sentimentFilter);
 
+   const newsSearch = document.createElement("input");
+
+newsSearch.type = "text";
+newsSearch.placeholder = "Search global news...";
+newsSearch.style.padding = "10px";
+newsSearch.style.width = "100%";
+newsSearch.style.margin = "10px 0";
+newsSearch.style.borderRadius = "6px";
+newsSearch.style.boxSizing = "border-box";
+
+list.appendChild(newsSearch);
    
-    articles.forEach(article => {
+   articles.forEach(article => {
       const card = document.createElement("div");
       card.className = "card";
       card.style.marginTop = "12px";
