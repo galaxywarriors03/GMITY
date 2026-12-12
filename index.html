@@ -243,6 +243,24 @@ async function refreshPrices(){
 refreshPrices();
 setInterval(refreshPrices,60000);
  
+function categorizeNews(title) {
+  const text = title.toLowerCase();
+
+  if (/bitcoin|crypto|ethereum|blockchain|btc|eth/.test(text))
+    return "Crypto";
+
+  if (/gold|bullion|xau|precious metal/.test(text))
+    return "Gold";
+
+  if (/inflation|interest rate|central bank|economy|gdp|recession/.test(text))
+    return "Economy";
+
+  if (/war|sanction|geopolitics|election|trade dispute|conflict/.test(text))
+    return "Geopolitics";
+
+  return "General";
+}
+
 async function loadNews() {
   const status = document.getElementById("newsStatus");
   const list = document.getElementById("newsList");
