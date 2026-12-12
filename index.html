@@ -91,6 +91,11 @@ Waiting for the first analysis.
   placeholder="Search saved news..."
   style="padding:10px; width:100%; box-sizing:border-box; margin-bottom:10px;"
 >
+   <button id="clearHistory"
+  style="padding:10px 16px; margin-bottom:10px; border-radius:6px; cursor:pointer;">
+  Clear History
+</button>
+   
    <div id="historyList"></div>
 </div>
 </div>
@@ -320,6 +325,22 @@ function saveNewsHistory(articles) {
   );
 }
 
+ function clearNewsHistory() {
+  const confirmClear = confirm(
+    "Are you sure you want to clear all saved news history?"
+  );
+
+  if (!confirmClear) return;
+
+  localStorage.removeItem("gmityNewsHistory");
+
+  displayNewsHistory();
+}
+
+ document
+  .getElementById("clearHistory")
+  .addEventListener("click", clearNewsHistory);
+ 
 function displayNewsHistory() {
   const history = JSON.parse(
     localStorage.getItem("gmityNewsHistory") || "[]"
