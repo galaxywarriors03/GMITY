@@ -194,18 +194,18 @@ async function refreshPrices(){
     if(!response.ok) throw new Error("Crypto service unavailable");
     const data = await response.json();
 
-    if(!data.bitcoin?.inr || !data.ethereum?.inr)
+    if(!data.bitcoin?.usd || !data.ethereum?.usd)
       throw new Error("Price data missing");
 
     document.getElementById("btc").textContent =
-      money(data.bitcoin.inr);
+      money(data.bitcoin.usd);
     document.getElementById("eth").textContent =
-      money(data.ethereum.inr);
+      money(data.ethereum.usd);
 
     document.getElementById("btcStatus").textContent =
-      "CoinGecko • INR";
+      "CoinGecko • USD";
     document.getElementById("ethStatus").textContent =
-      "CoinGecko • INR";
+      "CoinGecko • USD";
   }catch(error){
     document.getElementById("btcStatus").textContent =
       "Data unavailable. Retry later.";
@@ -229,7 +229,7 @@ async function refreshPrices(){
       money(data.xau.price) + "/g";
 
     document.getElementById("goldStatus").textContent =
-      "XAUS • INR per gram • " +
+      "XAUS • USD per gram • " +
       (data.data_state?.status || "Status unknown");
   }catch(error){
     document.getElementById("goldStatus").textContent =
