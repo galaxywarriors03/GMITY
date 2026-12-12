@@ -215,7 +215,7 @@ async function refreshPrices(){
 
   try{
     const response = await fetch(
-      "https://xaus.com/api/v1/spot?currency=USD&unit=gram",
+      "https://xaus.com/api/v1/spot?currency=USD&unit=oz",
       {cache:"no-store"}
     );
     if(!response.ok) throw new Error("Gold service unavailable");
@@ -226,7 +226,7 @@ async function refreshPrices(){
       throw new Error("Gold price missing");
 
     document.getElementById("gold").textContent =
-      money(data.xau.price) + "/g";
+    money(data.xau.price) + "/oz";
 
     document.getElementById("goldStatus").textContent =
       "XAUS • USD per troy ounce • " +
