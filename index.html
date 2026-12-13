@@ -957,8 +957,8 @@ function categorizeNews(title) {
     !isCrime &&
     !isSports;
 
-  const economy =
-    /\b(inflation|interest rate|central bank|economy|gdp|recession|trade deal|trade agreement|cepa|forex|currency|commodity|investors|economic growth|equity|stock market|stocks|returns|asset|assets|sip|nvidia|import|imports|export|exports)\b/.test(text);
+const economy =
+  /\b(inflation|interest rates?|rate hike|rate hikes|rate cut|rate cuts|hikes?|cuts?|ecb|european central bank|federal reserve|fed|rbi|reserve bank|monetary policy|policy rate|central bank|economy|economic|gdp|recession|trade deal|trade agreement|cepa|forex|currency|commodity|investors|economic growth|equity|stock market|stocks|returns|asset|assets|sip|nvidia|import|imports|export|exports)\b/.test(text);
 
   const geopolitics =
     /\b(war|sanction|geopolitics|election|trade dispute|conflict|diplomacy)\b/.test(text);
