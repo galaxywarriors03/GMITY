@@ -975,22 +975,25 @@ const economy =
   return categories.length ? categories.join(" + ") : "General";
 }
 
-
 function analyzeSentiment(title) {
   const text = (title || "").toLowerCase();
 
   const positive =
-    /\b(rises|rose|surges|surged|gains|gained|growth|record high|recovery|recovers|recovered|rally|rallies|profit|profits|success|successful|agreement reached|deal reached|improves|improved|positive|wins|won|victory|medal|benefit|benefits|breakthrough|stronger|improved|rebounds|rebound|soars|soared)\b/.test(text);
+    /\b(rises|rose|surges|surged|gains|gained|growth|record high|recovery|recovers|recovered|rally|rallies|profit|profits|success|successful|agreement reached|deal reached|improves|improved|positive|wins|won|victory|medal|benefit|benefits|breakthrough|stronger|rebounds|rebound|soars|soared|beats estimates|beat estimates|exceeds expectations|exceeded expectations|eases|eased|declines? in inflation|falls? in inflation)\b/.test(text);
 
   const negative =
-    /\b(falls|fell|plunges|plunged|drops|dropped|declines|declined|crash|crashes|crashed|loss|losses|tanks|crisis|recession|war|conflict|violence|violent|beaten|beats|assault|inflation|weakens|weakened|weakening|negative|stealing|stolen|theft|robbery|robbed|loot|looted|defeat|fraud|scandal|slump|slumps|slumped|dowry|murder|kidnapping|ransomware|bankruptcy|default|layoffs|unemployment|risks|risk|exposed|investigation)\b/.test(text);
+    /\b(plunges|plunged|crashes|crashed|crash|tanks|crisis|recession|war|conflict|violence|violent|assault|inflation|weakens|weakened|weakening|negative|stealing|stolen|theft|robbery|robbed|loot|looted|defeat|fraud|scandal|slump|slumps|slumped|dowry|murder|kidnapping|ransomware|bankruptcy|default|layoffs|unemployment|exposed|investigation|falls sharply|fell sharply|drops sharply|dropped sharply|losses|loss)\b/.test(text);
+
+  const recoveryContext =
+    /\b(recover|recovers|recovered|recovery|rebounds|rebound|eases|eased|cooling|falls in inflation|declines in inflation)\b/.test(text);
 
   if (positive && !negative) return "Positive";
   if (negative && !positive) return "Negative";
 
+  if (positive && negative && recoveryContext) return "Positive";
+
   return "Neutral";
 }
-
 
 function saveNewsHistory(articles) {
   const existingHistory = JSON.parse(
