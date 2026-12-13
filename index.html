@@ -892,11 +892,11 @@ refreshEURINR();
 refreshGBPINR();
  
 
-function summarizeNews(title) {
+function summarizeNews(title, url = "") {
   if (!title) return "No headline available.";
 
   const text = title.toLowerCase();
-  const categories = categorizeNews(title).split(" + ");
+  const categories = categorizeNews(title, url).split(" + ");
 
   if (categories.includes("Sports")) {
     return "Sports Brief: This headline covers a sports-related development.";
@@ -1523,7 +1523,7 @@ sentiment.style.fontSize = "13px";
 
       const summary = document.createElement("p");
 
-summary.textContent = summarizeNews(article.title || "");
+summary.textContent = summarizeNews(article.title || "", article.url || "");
 summary.style.color = "#cccccc";
 summary.style.fontSize = "13px";
 
