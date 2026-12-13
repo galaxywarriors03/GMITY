@@ -263,9 +263,13 @@ function categorizeNews(title) {
   const crypto =
     /\b(bitcoin|cryptocurrency|ethereum|blockchain|btc|eth|crypto)\b/.test(text);
 
-  const gold =
+  const isGoldCrime =
+    /\b(steal|stealing|stolen|theft|robbery|robbed|loot|looted|burglary|burglar|arrested|held|police|fraud)\b/.test(text);
+
+const gold =
     /\b(gold|silver|bullion|precious metals|xau)\b/.test(text) &&
     !isSports &&
+    !isGoldCrime &&
     !/\b(gold standard|gold cup|championship gold|gold rush|gold coast|gold medal|gold medals)\b/.test(text);
 
   const economy =
