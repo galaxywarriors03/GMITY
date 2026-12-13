@@ -1240,29 +1240,21 @@ const overallSummary =
 
 let summaryText = "";
 
-if (positive > negative) {
+
+if (neutral >= positive && neutral >= negative) {
   summaryText =
-    "Overall, the headlines show more positive than negative developments. " +
-    positive + " headlines are positive, " +
-    negative + " are negative, and " +
-    neutral + " are neutral.";
+    `Overall, the headlines are predominantly neutral, with ${positive} positive, ${negative} negative, and ${neutral} neutral developments.`;
+} else if (positive > negative) {
+  summaryText =
+    `Overall, the headlines show more positive than negative developments, with ${positive} positive, ${negative} negative, and ${neutral} neutral headlines.`;
 } else if (negative > positive) {
   summaryText =
-    "Overall, the headlines show more negative than positive developments. " +
-    negative + " headlines are negative, " +
-    positive + " are positive, and " +
-    neutral + " are neutral.";
-} else if (positive === 0 && negative === 0) {
-  summaryText =
-    "Overall, the headlines are neutral. " +
-    neutral + " headlines are neutral.";
+    `Overall, the headlines show more negative than positive developments, with ${negative} negative, ${positive} positive, and ${neutral} neutral headlines.`;
 } else {
   summaryText =
-    "Overall, positive and negative headlines are balanced. " +
-    positive + " are positive, " +
-    negative + " are negative, and " +
-    neutral + " are neutral.";
+    `Overall, positive and negative headlines are balanced, with ${positive} positive, ${negative} negative, and ${neutral} neutral headlines.`;
 }
+
 overallSummary.textContent = summaryText;
 
    // Update category statistics
