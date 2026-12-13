@@ -580,7 +580,60 @@ document.getElementById("statNegative").textContent =
 
 document.getElementById("statNeutral").textContent =
   total ? Math.round(neutral / total * 100) + "%" : "0%";
+// Create or update News Sentiment Chart
 
+const sentimentCanvas =
+  document.getElementById("sentimentChart");
+
+if (
+  window.gmitySentimentChart &&
+  typeof window.gmitySentimentChart.destroy === "function"
+) {
+  window.gmitySentimentChart.destroy();
+}
+
+window.gmitySentimentChart = new window.Chart(
+  sentimentCanvas,
+  {
+    type: "doughnut",
+    data: {
+      labels: ["Positive", "Negative", "Neutral"],
+      datasets: [{
+        data: [positive, negative, neutral],
+        backgroundColor: [
+          "#36A2EB",
+          "#FF6384",
+          "#A0A0A0"
+        ],
+        borderWidth: 2
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: {
+          position: "bottom"
+        },
+        tooltip: {
+          callbacks: {
+            label: function(context) {
+              const values = context.dataset.data;
+              const sum = values.reduce(
+                (total, value) => total + value, 0
+              );
+              const percentage = sum
+                ? ((context.raw / sum) * 100).toFixed(1)
+                : 0;
+
+              return context.label + ": " +
+                context.raw + " (" + percentage + "%)";
+            }
+          }
+        }
+      }
+    }
+  }
+);
 document.getElementById("statLastUpdate").textContent =
   new Date().toLocaleString();
    
