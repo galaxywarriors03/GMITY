@@ -492,14 +492,7 @@ async function loadNews() {
   list.replaceChildren();
 
   try {
-    const params = new URLSearchParams({
-      query: "bitcoin OR cryptocurrency OR gold OR inflation OR economy",
-      mode: "ArtList",
-      format: "json",
-      maxrecords: "12",
-      sort: "DateDesc"
-    });
-
+    
     const response = await fetch(
   "https://gmity-news.galaxywarriors03.workers.dev/news"
 );
@@ -511,7 +504,7 @@ async function loadNews() {
     const data = await response.json();
 
     const rawArticles = data.articles || [];
-    console.log("GMITY article date sample:", rawArticles[0]);
+    
 const seenHeadlines = new Set();
 
 const articles = rawArticles.filter(article => {
@@ -727,7 +720,20 @@ categorySummary.innerHTML = `
 `;
 
 list.appendChild(categorySummary);
-   
+  document.getElementById("economyCount").textContent =
+  "Economy: " + economyCount;
+
+document.getElementById("goldCount").textContent =
+  "Gold: " + goldCount;
+
+document.getElementById("cryptoCount").textContent =
+  "Crypto: " + cryptoCount;
+
+document.getElementById("geopoliticsCount").textContent =
+  "Geopolitics: " + geopoliticsCount;
+
+document.getElementById("generalCount").textContent =
+  "General: " + generalCount; 
    const summary = document.createElement("div");
 summary.className = "card";
 summary.style.marginTop = "12px";
@@ -740,7 +746,17 @@ summary.innerHTML = `
 `;
 
 list.appendChild(summary);
-   
+   document.getElementById("totalNews").textContent =
+  "Total Headlines: " + total;
+
+document.getElementById("positiveNews").textContent =
+  "Positive: " + positive;
+
+document.getElementById("negativeNews").textContent =
+  "Negative: " + negative;
+
+document.getElementById("neutralNews").textContent =
+  "Neutral: " + neutral;
 const filter = document.createElement("select");
 
 filter.innerHTML = `
