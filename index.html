@@ -223,6 +223,9 @@ function summarizeNews(title) {
   const isSports =
   /\b(ufc|nhl|mlb|baseball|football|cricket|basketball|hockey|wrestling|sports|goalie|championship|horse racing|boxing|snowboard|chess|tennis|golf|formula one|f1|powerlifting)\b/.test(text);
 
+ const isCrime =
+  /\b(steal|stealing|stolen|theft|robbery|robbed|loot|looted|burglary|burglar|arrested|police|fraud|scam|kidnapping|kidnapped|murder|murdered|homicide|assault|cybercrime|cyber attack|hacking|hacker|ransomware|phishing|extortion|trafficking|investigation|charged|criminal|court case|terrorism|terrorist|security breach)\b/.test(text);
+
 if (isSports && hasEconomy) {
   return "Sports & Economy Brief: This headline covers both sports and economic developments.";
 }
@@ -230,9 +233,7 @@ if (isSports && hasEconomy) {
 if (isSports) {
   return "Sports Brief: This headline covers a sports-related development.";
 }
-  const isCrime =
-  /\b(steal|stealing|stolen|theft|robbery|robbed|loot|looted|burglary|burglar|arrested|police|fraud|scam)\b/.test(text);
-
+  
 if (isCrime) {
   return "Crime & Security Brief: This headline covers a reported crime, investigation, or security-related development.";
 }
@@ -280,9 +281,9 @@ function categorizeNews(title) {
     /\b(ufc|nhl|mlb|baseball|football|cricket|basketball|hockey|wrestling|sports|goalie|championship|horse racing|boxing|snowboard|chess|tennis|golf|formula one|f1|powerlifting)\b/.test(text);
 
   const isCrime =
-    /\b(steal|stealing|stolen|theft|robbery|robbed|loot|looted|burglary|burglar|arrested|police|fraud|scam)\b/.test(text);
-
-  const crypto =
+  /\b(steal|stealing|stolen|theft|robbery|robbed|loot|looted|burglary|burglar|arrested|police|fraud|scam|kidnapping|kidnapped|murder|murdered|homicide|assault|cybercrime|cyber attack|hacking|hacker|ransomware|phishing|extortion|trafficking|investigation|charged|criminal|court case|terrorism|terrorist|security breach)\b/.test(text);
+  
+ const crypto =
     /\b(bitcoin|cryptocurrency|ethereum|blockchain|btc|eth|crypto)\b/.test(text);
 
   const gold =
