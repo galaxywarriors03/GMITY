@@ -891,76 +891,54 @@ refreshEURINR();
 
 refreshGBPINR();
  
+
 function summarizeNews(title) {
   if (!title) return "No headline available.";
 
   const text = title.toLowerCase();
+  const categories = categorizeNews(title).split(" + ");
 
-  const hasCrypto =
-    /\b(bitcoin|btc|ethereum|eth|crypto|cryptocurrency)\b/.test(text);
-
- const hasGold =
-  /\b(gold|silver|bullion|precious metals|xau)\b/.test(text);
- 
-  const hasEconomy =
-    /\b(equity|stocks|stock market|nvidia|inflation|interest rate|economy|gdp|returns|asset|assets|sip)\b/.test(text);
-
-  const assetCount =
-    [hasCrypto, hasGold, hasEconomy].filter(Boolean).length;
- 
-  const isSports =
-  /\b(ufc|nhl|mlb|baseball|football|cricket|basketball|hockey|wrestling|sports|goalie|championship|horse racing|boxing|snowboard|chess|tennis|golf|formula one|f1|powerlifting)\b/.test(text);
-
- const isCrime =
-  /\b(steal|stealing|stolen|theft|robbery|robbed|loot|looted|burglary|burglar|arrested|police|fraud|scam|kidnapping|kidnapped|murder|murdered|homicide|assault|cybercrime|cyber attack|hacking|hacker|ransomware|phishing|extortion|trafficking|investigation|charged|criminal|court case|terrorism|terrorist|security breach)\b/.test(text);
-
-if (isSports && hasEconomy) {
-  return "Sports & Economy Brief: This headline covers both sports and economic developments.";
-}
-
-if (isSports) {
-  return "Sports Brief: This headline covers a sports-related development.";
-}
-  
-if (isCrime) {
-  return "Crime & Security Brief: This headline covers a reported crime, investigation, or security-related development.";
-}
- 
- if (hasGold && hasEconomy && !hasCrypto) {
-  return "Gold & Economy Brief: The headline covers precious metals and related economic developments.";
-}
- 
- if (assetCount > 1) {
-    return "Multi-Asset Brief: The headline covers developments across multiple financial asset categories.";
+  if (categories.includes("Sports")) {
+    return "Sports Brief: This headline covers a sports-related development.";
   }
 
-  if (hasCrypto) {
-    if (/\b(down|falls|fell|drops|declines|lower)\b/.test(text)) {
-      return "Crypto Brief: The headline reports a decline in cryptocurrency prices or activity.";
-    }
-
-    if (/\b(rises|rose|surges|gains|inflows)\b/.test(text)) {
-      return "Crypto Brief: The headline reports positive cryptocurrency price or market activity.";
-    }
-
-    return "Crypto Brief: The headline covers a cryptocurrency market development.";
+  if (categories.includes("Crime & Security")) {
+    return "Crime & Security Brief: This headline covers a reported crime, investigation, or security-related development.";
   }
 
-  if (hasGold) {
-    return "Gold & Metals Brief: The headline covers developments in precious metals.";
+  if (
+    categories.includes("Gold") &&
+    categories.includes("Economy")
+  ) {
+    return "Gold & Economy Brief: This headline covers precious metals and related economic developments.";
   }
 
-  if (hasEconomy) {
-    return "Economy Brief: The headline covers an economic or financial development.";
+  if (
+    categories.includes("Crypto") &&
+    categories.includes("Gold")
+  ) {
+    return "Multi-Asset Brief: This headline covers cryptocurrency and precious metals.";
   }
 
-  if (/war|sanction|conflict|election|diplomacy/.test(text)) {
-    return "Global Affairs Brief: The headline covers an international development.";
+  if (categories.includes("Crypto")) {
+    return "Crypto Brief: This headline covers a cryptocurrency market development.";
   }
 
-  return "General Brief: " + title +
-    ". Read the original article for full details and context.";
+  if (categories.includes("Gold")) {
+    return "Gold & Metals Brief: This headline covers precious metals and their markets.";
+  }
+
+  if (categories.includes("Economy")) {
+    return "Economy Brief: This headline covers an economic or financial development.";
+  }
+
+  if (categories.includes("Geopolitics")) {
+    return "Global Affairs Brief: This headline covers an international development.";
+  }
+
+  return "General Brief: This headline covers a general news development. Read the original article for full context.";
 }
+
  
 function categorizeNews(title) {
   const text = (title || "").toLowerCase();
