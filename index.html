@@ -877,67 +877,6 @@ card.style.display =
 filter.addEventListener("change", applyNewsFilters);
 sentimentFilter.addEventListener("change", applyNewsFilters);
 newsSearch.addEventListener("input", applyNewsFilters);
-
-const categoryCounts = {
-  Economy: 0,
-  Gold: 0,
-  Crypto: 0,
-  Geopolitics: 0,
-  General: 0
-};
-
-articles.forEach(article => {
-  const categories = categorizeNews(article.title || "").split(" + ");
-
-  categories.forEach(category => {
-    if (categoryCounts[category] !== undefined) {
-      categoryCounts[category]++;
-    }
-  });
-});
-   
-   const totalCount = articles.length;
-
-const positiveCount = articles.filter(article =>
-  analyzeSentiment(article.title || "") === "Positive"
-).length;
-
-const negativeCount = articles.filter(article =>
-  analyzeSentiment(article.title || "") === "Negative"
-).length;
-
-const neutralCount = articles.filter(article =>
-  analyzeSentiment(article.title || "") === "Neutral"
-).length;
-
-   document.getElementById("economyCount").textContent =
-  "Economy: " + categoryCounts.Economy;
-
-document.getElementById("goldCount").textContent =
-  "Gold: " + categoryCounts.Gold;
-
-document.getElementById("cryptoCount").textContent =
-  "Crypto: " + categoryCounts.Crypto;
-
-document.getElementById("geopoliticsCount").textContent =
-  "Geopolitics: " + categoryCounts.Geopolitics;
-
-document.getElementById("generalCount").textContent =
-  "General: " + categoryCounts.General;
-   
-document.getElementById("totalNews").textContent =
-  "Total Headlines: " + totalCount;
-
-document.getElementById("positiveNews").textContent =
-  "Positive: " + positiveCount;
-
-document.getElementById("negativeNews").textContent =
-  "Negative: " + negativeCount;
-
-document.getElementById("neutralNews").textContent =
-  "Neutral: " + neutralCount;
-
-
   } catch (error) {
   status.textContent =
     "News error: " + error.message;
