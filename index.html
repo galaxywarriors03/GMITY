@@ -62,6 +62,14 @@ Gold (XAU)
   <p id="newsStatus">Loading global news...</p>
   <div id="newsList"></div>
 </div>
+ 
+<div class="card" id="overallNewsCard">
+  <h3>Overall News Intelligence Summary</h3>
+  <p id="overallNewsSummary">
+    Waiting for news analysis...
+  </p>
+</div>
+
 <div class="card" id="newsStatistics">
   <h3>News Intelligence Statistics</h3>
 
@@ -547,6 +555,36 @@ articles.forEach(article => {
 });
 
 document.getElementById("statTotal").textContent = total;
+
+const overallSummary =
+  document.getElementById("overallNewsSummary");
+
+let summaryText = "";
+
+if (positive > negative) {
+  summaryText =
+    "Overall, the headlines show more positive than negative developments. " +
+    positive + " headlines are positive, " +
+    negative + " are negative, and " +
+    neutral + " are neutral.";
+} else if (negative > positive) {
+  summaryText =
+    "Overall, the headlines show more negative than positive developments. " +
+    negative + " headlines are negative, " +
+    positive + " are positive, and " +
+    neutral + " are neutral.";
+} else if (positive === 0 && negative === 0) {
+  summaryText =
+    "Overall, the headlines are neutral. " +
+    neutral + " headlines are neutral.";
+} else {
+  summaryText =
+    "Overall, positive and negative headlines are balanced. " +
+    positive + " are positive, " +
+    negative + " are negative, and " +
+    neutral + " are neutral.";
+}
+overallSummary.textContent = summaryText;
 
    // Update category statistics
 
