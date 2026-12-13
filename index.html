@@ -969,31 +969,30 @@ function categorizeNews(title) {
     /\b(ufc|nhl|mlb|baseball|football|cricket|basketball|hockey|wrestling|sports|goalie|championship|horse racing|boxing|snowboard|chess|tennis|golf|formula one|f1|powerlifting)\b/.test(text);
 
   const isCrime =
-  /\b(steal|stealing|stolen|theft|robbery|robbed|loot|looted|burglary|burglar|arrested|police|fraud|scam|kidnapping|kidnapped|murder|murdered|homicide|assault|cybercrime|cyber attack|hacking|hacker|ransomware|phishing|extortion|trafficking|investigation|charged|criminal|court case|terrorism|terrorist|security breach)\b/.test(text);
-  
- const crypto =
+    /\b(dowry|violence|violent|beaten|beating|beats|assault|robbery|robbed|theft|stolen|burglary|fraud|scam|kidnapping|murder|homicide|cybercrime|hacking|ransomware|phishing|extortion|trafficking|terrorism|terrorist|security breach)\b/.test(text);
+
+  const crypto =
     /\b(bitcoin|cryptocurrency|ethereum|blockchain|btc|eth|crypto)\b/.test(text);
 
   const gold =
-    /\b(gold|silver|bullion|precious metals|xau)\b/.test(text) &&
-    !isSports &&
+    /\b(bullion|precious metals|xau|digital gold|gold rate|gold rates|gold price|gold prices|gold market|gold import|gold imports|gold export|gold exports|gold jewellery prices|gold jewelry prices|yellow metal|gold futures)\b/.test(text) &&
     !isCrime &&
-    !/\b(gold standard|gold cup|championship gold|gold rush|gold coast|gold medal|gold medals)\b/.test(text);
+    !isSports;
 
   const economy =
-    /\b(inflation|interest rate|central bank|economy|gdp|recession|trade deal|trade agreement|cepa|forex|currency|commodity|investors|economic growth|equity|stock market|stocks|returns|asset|assets|sip|nvidia)\b/.test(text);
+    /\b(inflation|interest rate|central bank|economy|gdp|recession|trade deal|trade agreement|cepa|forex|currency|commodity|investors|economic growth|equity|stock market|stocks|returns|asset|assets|sip|nvidia|import|imports|export|exports)\b/.test(text);
 
   const geopolitics =
     /\b(war|sanction|geopolitics|election|trade dispute|conflict|diplomacy)\b/.test(text);
 
   const categories = [];
 
+  if (isSports) categories.push("Sports");
+  if (isCrime) categories.push("Crime & Security");
   if (crypto) categories.push("Crypto");
   if (gold) categories.push("Gold");
   if (economy) categories.push("Economy");
   if (geopolitics) categories.push("Geopolitics");
-  if (isSports) categories.push("Sports");
-  if (isCrime) categories.push("Crime & Security");
 
   return categories.length ? categories.join(" + ") : "General";
 }
