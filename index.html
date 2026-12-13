@@ -62,10 +62,6 @@ Gold (XAU)
   <p id="newsStatus">Loading global news...</p>
   <div id="newsList"></div>
 </div>
-
-<div class="card" id="newsHistory">
-  
- 
 <div class="card" id="newsStatistics">
   <h3>News Intelligence Statistics</h3>
 
@@ -114,9 +110,8 @@ Gold (XAU)
   <button id="clearHistory" style="padding:10px 16px;margin-bottom:10px;">
     Clear History
   </button>
-  <div id="historyList"></div>
-</div>
- 
+   <div id="historyList"></div>
+
 <h2>GMITY Intelligence</h2>
 <div class="card">
 <p class="green">Read-only monitoring active</p>
@@ -262,8 +257,8 @@ function summarizeNews(title) {
 function categorizeNews(title) {
   const text = (title || "").toLowerCase();
 
-  const isSports =
-    /\b(ufc|nhl|football|cricket|basketball|hockey|wrestling|sports|player|goalie|championship|horse racing)\b/.test(text);
+    const isSports =
+    /\b(ufc|nhl|football|cricket|basketball|hockey|wrestling|sports|goalie|championship|horse racing|boxing|snowboard|chess|tennis|golf|formula one|f1)\b/.test(text);
 
   const crypto =
     /\b(bitcoin|cryptocurrency|ethereum|blockchain|btc|eth|crypto)\b/.test(text);
@@ -271,7 +266,7 @@ function categorizeNews(title) {
   const gold =
     /\b(gold|silver|bullion|precious metals|xau)\b/.test(text) &&
     !isSports &&
-    !/\b(gold standard|gold cup|championship gold)\b/.test(text);
+    !/\b(gold standard|gold cup|championship gold|gold rush|gold coast|gold medal|gold medals)\b/.test(text);
 
   const economy =
     /\b(inflation|interest rate|central bank|economy|gdp|recession|trade deal|trade agreement|cepa|forex|currency|commodity|investors|economic growth|equity|stock market|stocks|returns|asset|assets|sip|nvidia)\b/.test(text);
@@ -804,7 +799,7 @@ list.appendChild(newsSearch);
    
    articles.forEach(article => {
       const card = document.createElement("div");
-      card.className = "card";
+      card.className = "card news-article";
       card.style.marginTop = "12px";
      
 card.dataset.category = categorizeNews(article.title || "");
@@ -851,7 +846,7 @@ function applyNewsFilters() {
   const selectedCategory = filter.value;
   const selectedSentiment = sentimentFilter.value;
 
-  list.querySelectorAll(".card").forEach(card => {
+  list.querySelectorAll(".news-article").forEach(card => {
     const categories = (card.dataset.category || "").split(" + ");
     const sentiment = card.dataset.sentiment || "Neutral";
 
