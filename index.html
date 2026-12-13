@@ -99,7 +99,7 @@ Gold (XAU)
   </p>
  </div>
 <div class="card" id="newsCategoryChart">
-  <h3>News Category Distribution</h3>
+  <h3>News Category Mentions</h3>
   <canvas id="categoryChart"></canvas>
 </div>
 <div class="card" id="newsSentimentChart">
@@ -747,45 +747,8 @@ window.gmitySentimentChart = new window.Chart(
 );
 document.getElementById("statLastUpdate").textContent =
   new Date().toLocaleString();
-   
-const categorySummary = document.createElement("div");
-categorySummary.className = "card";
-categorySummary.style.marginTop = "12px";
-
-categorySummary.innerHTML = `
-  <h3>News Category Summary</h3>
-  <p id="economyCount">Economy: 0</p>
-  <p id="goldCount">Gold: 0</p>
-  <p id="cryptoCount">Crypto: 0</p>
-  <p id="geopoliticsCount">Geopolitics: 0</p>
-  <p id="sportsCount">Sports: 0</p>
-  <p id="crimeCount">Crime & Security: 0</p>
-  <p id="generalCount">General: 0</p>
-`;
-
-list.appendChild(categorySummary);
-  document.getElementById("economyCount").textContent =
-  "Economy: " + economyCount;
-
-document.getElementById("goldCount").textContent =
-  "Gold: " + goldCount;
-
-document.getElementById("cryptoCount").textContent =
-  "Crypto: " + cryptoCount;
-
-document.getElementById("geopoliticsCount").textContent =
-  "Geopolitics: " + geopoliticsCount;
-   
-document.getElementById("sportsCount").textContent =
-  "Sports: " + sportsCount;
-
-document.getElementById("crimeCount").textContent =
-  "Crime & Security: " + crimeCount;
-   
-document.getElementById("generalCount").textContent =
-  "General: " + generalCount; 
-   
-   const summary = document.createElement("div");
+  
+  const summary = document.createElement("div");
 summary.className = "card";
 summary.style.marginTop = "12px";
 summary.innerHTML = `
