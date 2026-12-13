@@ -98,6 +98,11 @@ Gold (XAU)
   <h3>News Sentiment Distribution</h3>
   <canvas id="sentimentChart"></canvas>
 </div>
+ <div class="card" id="newsTrendChart">
+  <h3>News Activity Trend</h3>
+  <canvas id="trendChart"></canvas>
+</div>
+ 
  <h3>News History</h3>
   <p id="historyStatus">No saved news history yet.</p>
   <input
@@ -436,7 +441,7 @@ async function loadNews() {
     const data = await response.json();
 
     const rawArticles = data.articles || [];
-
+    console.log("GMITY article date sample:", rawArticles[0]);
 const seenHeadlines = new Set();
 
 const articles = rawArticles.filter(article => {
