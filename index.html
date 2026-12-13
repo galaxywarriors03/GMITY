@@ -947,9 +947,9 @@ function categorizeNews(title) {
     /\b(ufc|nhl|mlb|baseball|football|cricket|basketball|hockey|wrestling|sports|goalie|championship|horse racing|boxing|snowboard|chess|tennis|golf|formula one|f1|powerlifting)\b/.test(text);
 
   const isCrime =
-    /\b(dowry|violence|violent|beaten|beating|beats|assault|robbery|robbed|theft|stolen|burglary|fraud|scam|kidnapping|murder|homicide|cybercrime|hacking|ransomware|phishing|extortion|trafficking|terrorism|terrorist|security breach)\b/.test(text);
-
-  const crypto =
+  /\b(dowry|violence|violent|beaten|beating|beats|assault|robbery|robbed|theft|stolen|burglary|fraud|scam|kidnapping|murder|homicide|cybercrime|hacking|ransomware|phishing|extortion|trafficking|terrorism|terrorist|money laundering|laundering|security breach)\b/.test(text);
+  
+ const crypto =
     /\b(bitcoin|cryptocurrency|ethereum|blockchain|btc|eth|crypto)\b/.test(text);
 
   const gold =
