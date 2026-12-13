@@ -920,6 +920,13 @@ function summarizeNews(title, url = "") {
     return "Multi-Asset Brief: This headline covers cryptocurrency and precious metals.";
   }
 
+  if (
+    categories.includes("Crypto") &&
+    categories.includes("Economy")
+  ) {
+    return "Multi-Asset Brief: This headline covers cryptocurrency and broader economic or financial developments.";
+  }
+
   if (categories.includes("Crypto")) {
     return "Crypto Brief: This headline covers a cryptocurrency market development.";
   }
