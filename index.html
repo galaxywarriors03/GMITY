@@ -288,22 +288,20 @@ const gold =
   return categories.length ? categories.join(" + ") : "General";
 }
 
- 
-function analyzeSentiment(title) {
-  const text = title.toLowerCase();
+ function analyzeSentiment(title) {
+  const text = (title || "").toLowerCase();
 
   const positive =
-    /rises|rose|surges|gains|growth|record high|recovery|rally|profit|success|agreement|improves|positive/.test(text);
+    /\b(rises|rose|surges|gains|growth|record high|recovery|rally|profit|success|agreement|improves|positive|win|wins|won|victory|medal|benefit|benefits|breakthrough|stronger|improved)\b/.test(text);
 
   const negative =
-    /falls|fell|drops|dropped|declines|crash|loss|losses|tanks|crisis|recession|war|conflict|inflation|weakens|negative/.test(text);
+    /\b(falls|fell|drops|dropped|declines|crash|loss|losses|tanks|crisis|recession|war|conflict|inflation|weakens|weakening|negative|stealing|stolen|theft|robbery|robbed|loot|looted|defeat|fraud|scandal|decline|slump)\b/.test(text);
 
   if (positive && !negative) return "Positive";
   if (negative && !positive) return "Negative";
 
   return "Neutral";
 }
-
 
 function saveNewsHistory(articles) {
   const existingHistory = JSON.parse(
