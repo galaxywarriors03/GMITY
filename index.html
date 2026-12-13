@@ -211,9 +211,9 @@ function summarizeNews(title) {
   const hasCrypto =
     /\b(bitcoin|btc|ethereum|eth|crypto|cryptocurrency)\b/.test(text);
 
-  const hasGold =
-  /\b(bullion|precious metals|xau|gold price|gold prices|gold rate|gold rates|gold market|gold forecast|silver price|silver prices|silver rate|silver rates)\b/.test(text);
-
+ const hasGold =
+  /\b(gold|silver|bullion|precious metals|xau)\b/.test(text);
+ 
   const hasEconomy =
     /\b(equity|stocks|stock market|nvidia|inflation|interest rate|economy|gdp|returns|asset|assets|sip)\b/.test(text);
 
