@@ -922,12 +922,12 @@ function summarizeNews(title, url = "") {
   }
 
   if (
-    categories.includes("Crypto") &&
-    categories.includes("Economy")
-  ) {
-   return "TEST: CRYPTO + ECONOMY MULTI-ASSET BRIEF";
-  }
-
+  categories.includes("Crypto") &&
+  categories.includes("Economy")
+) {
+  console.log("GMITY MULTI-ASSET BRANCH EXECUTED:", title);
+  return "TEST: CRYPTO + ECONOMY MULTI-ASSET BRIEF";
+}
   if (categories.includes("Crypto")) {
     return "Crypto Brief: This headline covers a cryptocurrency market development.";
   }
