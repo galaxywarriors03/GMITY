@@ -897,7 +897,12 @@ function summarizeNews(title, url = "") {
 
   const text = title.toLowerCase();
   const categories = categorizeNews(title, url).split(" + ");
-  console.log("GMITY SUMMARY CHECK:", title, categories);
+  console.log(
+  "GMITY SUMMARY DEBUG:",
+  title,
+  categories,
+  categories.includes("Crypto") && categories.includes("Economy")
+);
  
   if (categories.includes("Sports")) {
     return "Sports Brief: This headline covers a sports-related development.";
