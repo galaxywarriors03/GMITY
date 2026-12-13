@@ -82,6 +82,10 @@ Gold (XAU)
 
 <p>Geopolitics: <strong id="statGeopolitics">0</strong></p>
 
+<p>Sports: <strong id="statSports">0</strong></p>
+
+<p>Crime & Security: <strong id="statCrime">0</strong></p>
+
 <p>General: <strong id="statGeneral">0</strong></p>
  
   <p>Positive Sentiment: <strong id="statPositive">0%</strong></p>
@@ -217,14 +221,18 @@ function summarizeNews(title) {
     [hasCrypto, hasGold, hasEconomy].filter(Boolean).length;
  
   const isSports =
-  /\b(ufc|nhl|football|basketball|hockey|wrestling|sports|goalie|grappler)\b/.test(text) ||
-  /\b(cricket|championship)\b/.test(text) &&
-  /\b(match|tournament|team|league|player|world cup|score|wicket|innings)\b/.test(text);
+  /\b(ufc|nhl|football|cricket|basketball|hockey|wrestling|sports|goalie|championship|horse racing|boxing|snowboard|chess|tennis|golf|formula one|f1|powerlifting)\b/.test(text);
 
- if (isSports) {
-  return "General Brief: This headline covers a sports-related development.";
+if (isSports) {
+  return "Sports Brief: This headline covers a sports-related development.";
 }
-  
+  const isCrime =
+  /\b(steal|stealing|stolen|theft|robbery|robbed|loot|looted|burglary|burglar|arrested|police|fraud|scam)\b/.test(text);
+
+if (isCrime) {
+  return "Crime & Security Brief: This headline covers a reported crime, investigation, or security-related development.";
+}
+ 
  if (hasGold && hasEconomy && !hasCrypto) {
   return "Gold & Economy Brief: The headline covers precious metals and related economic developments.";
 }
@@ -261,23 +269,22 @@ function summarizeNews(title) {
     ". Read the original article for full details and context.";
 }
  
-
 function categorizeNews(title) {
   const text = (title || "").toLowerCase();
 
-    const isSports =
-    /\b(ufc|nhl|football|cricket|basketball|hockey|wrestling|sports|goalie|championship|horse racing|boxing|snowboard|chess|tennis|golf|formula one|f1)\b/.test(text);
+  const isSports =
+    /\b(ufc|nhl|football|cricket|basketball|hockey|wrestling|sports|goalie|championship|horse racing|boxing|snowboard|chess|tennis|golf|formula one|f1|powerlifting)\b/.test(text);
+
+  const isCrime =
+    /\b(steal|stealing|stolen|theft|robbery|robbed|loot|looted|burglary|burglar|arrested|police|fraud|scam)\b/.test(text);
 
   const crypto =
     /\b(bitcoin|cryptocurrency|ethereum|blockchain|btc|eth|crypto)\b/.test(text);
 
-  const isGoldCrime =
-    /\b(steal|stealing|stolen|theft|robbery|robbed|loot|looted|burglary|burglar|arrested|held|police|fraud)\b/.test(text);
-
-const gold =
+  const gold =
     /\b(gold|silver|bullion|precious metals|xau)\b/.test(text) &&
     !isSports &&
-    !isGoldCrime &&
+    !isCrime &&
     !/\b(gold standard|gold cup|championship gold|gold rush|gold coast|gold medal|gold medals)\b/.test(text);
 
   const economy =
@@ -292,6 +299,8 @@ const gold =
   if (gold) categories.push("Gold");
   if (economy && !isSports) categories.push("Economy");
   if (geopolitics) categories.push("Geopolitics");
+  if (isSports) categories.push("Sports");
+  if (isCrime) categories.push("Crime & Security");
 
   return categories.length ? categories.join(" + ") : "General";
 }
@@ -592,6 +601,8 @@ let economyCount = 0;
 let goldCount = 0;
 let cryptoCount = 0;
 let geopoliticsCount = 0;
+let sportsCount = 0;
+let crimeCount = 0;
 let generalCount = 0;
 
 articles.forEach(article => {
@@ -601,6 +612,8 @@ articles.forEach(article => {
   if (categories.includes("Gold")) goldCount++;
   if (categories.includes("Crypto")) cryptoCount++;
   if (categories.includes("Geopolitics")) geopoliticsCount++;
+ if (categories.includes("Sports")) sportsCount++;
+if (categories.includes("Crime & Security")) crimeCount++;
   if (categories === "General") generalCount++;
 });
 
@@ -608,6 +621,8 @@ document.getElementById("statEconomy").textContent = economyCount;
 document.getElementById("statGold").textContent = goldCount;
 document.getElementById("statCrypto").textContent = cryptoCount;
 document.getElementById("statGeopolitics").textContent = geopoliticsCount;
+document.getElementById("statSports").textContent = sportsCount;
+document.getElementById("statCrime").textContent = crimeCount;
 document.getElementById("statGeneral").textContent = generalCount;
    // Create or update News Category Chart
 
@@ -622,60 +637,48 @@ if (
 
 window.newsCategoryChart = new window.Chart(chartCanvas, {
   type: "doughnut",
-
   data: {
     labels: [
       "Economy",
       "Gold",
       "Crypto",
       "Geopolitics",
+      "Sports",
+      "Crime & Security",
       "General"
     ],
-
     datasets: [{
       data: [
         economyCount,
         goldCount,
         cryptoCount,
         geopoliticsCount,
+        sportsCount,
+        crimeCount,
         generalCount
       ],
-
       backgroundColor: [
         "#36A2EB",
         "#FFD700",
         "#9966FF",
         "#FF6384",
+        "#4BC0C0",
+        "#FF9F40",
         "#A0A0A0"
       ],
-
       borderWidth: 2
     }]
   },
-
   options: {
     responsive: true,
     plugins: {
-  legend: {
-    position: "bottom"
-  },
-  tooltip: {
-    callbacks: {
-      label: function(context) {
-        const values = context.dataset.data;
-        const total = values.reduce((sum, value) => sum + value, 0);
-        const percentage = total
-          ? ((context.raw / total) * 100).toFixed(1)
-          : 0;
-
-        return context.label + ": " +
-          context.raw + " (" + percentage + "%)";
+      legend: {
+        position: "bottom"
       }
     }
   }
-}
-  }
 });
+
 document.getElementById("statPositive").textContent =
   total ? Math.round(positive / total * 100) + "%" : "0%";
 
@@ -751,6 +754,8 @@ categorySummary.innerHTML = `
   <p id="goldCount">Gold: 0</p>
   <p id="cryptoCount">Crypto: 0</p>
   <p id="geopoliticsCount">Geopolitics: 0</p>
+  <p id="sportsCount">Sports: 0</p>
+  <p id="crimeCount">Crime & Security: 0</p>
   <p id="generalCount">General: 0</p>
 `;
 
@@ -766,9 +771,16 @@ document.getElementById("cryptoCount").textContent =
 
 document.getElementById("geopoliticsCount").textContent =
   "Geopolitics: " + geopoliticsCount;
+   
+document.getElementById("sportsCount").textContent =
+  "Sports: " + sportsCount;
 
+document.getElementById("crimeCount").textContent =
+  "Crime & Security: " + crimeCount;
+   
 document.getElementById("generalCount").textContent =
   "General: " + generalCount; 
+   
    const summary = document.createElement("div");
 summary.className = "card";
 summary.style.marginTop = "12px";
@@ -801,6 +813,8 @@ filter.innerHTML = `
   <option value="Crypto">Crypto</option>
   <option value="Geopolitics">Geopolitics</option>
   <option value="General">General</option>
+  <option value="Sports">Sports</option>
+<option value="Crime & Security">Crime & Security</option>
 `;
 
 filter.style.padding = "10px";
