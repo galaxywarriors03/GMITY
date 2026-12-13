@@ -943,8 +943,8 @@ function summarizeNews(title) {
 function categorizeNews(title) {
   const text = (title || "").toLowerCase();
 
-  const isSports =
-    /\b(ufc|nhl|mlb|baseball|football|cricket|basketball|hockey|wrestling|sports|goalie|championship|horse racing|boxing|snowboard|chess|tennis|golf|formula one|f1|powerlifting)\b/.test(text);
+ const isSports =
+  /\b(ufc|nhl|mlb|baseball|football|cricket|basketball|hockey|wrestling|sports|goalie|championship|horse racing|boxing|boxer|boxers|knockout|knocks out|knocked out|snowboard|chess|tennis|golf|formula one|f1|powerlifting)\b/.test(text);
 
  const isCrime =
   /\b(dowry|violence|violent|beaten|beating|beats|assault|robbery|robbed|theft|stolen|burglary|fraud|scam|kidnapping|murder|homicide|cybercrime|hacking|ransomware|phishing|extortion|trafficking|terrorism|terrorist|security breach)\b/.test(text) ||
