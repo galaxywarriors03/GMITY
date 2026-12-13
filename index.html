@@ -1083,7 +1083,7 @@ function displayNewsHistory() {
     const details = document.createElement("small");
 
 details.textContent =
-  " | Category: " + categorizeNews(article.title || "") +
+  " | Category: " + categorizeNews(article.title || "", article.url || "") +
   " | Sentiment: " + analyzeSentiment(article.title || "");
 
 details.style.color = "#f0c674";
@@ -1278,8 +1278,8 @@ let crimeCount = 0;
 let generalCount = 0;
 
 articles.forEach(article => {
-  const categories = categorizeNews(article.title || "");
-
+  const categories = categorizeNews(article.title || "", article.url || "");
+ 
   if (categories.includes("Economy")) economyCount++;
   if (categories.includes("Gold")) goldCount++;
   if (categories.includes("Crypto")) cryptoCount++;
@@ -1491,7 +1491,7 @@ list.appendChild(newsSearch);
       card.className = "card news-article";
       card.style.marginTop = "12px";
      
-card.dataset.category = categorizeNews(article.title || "");
+card.dataset.category = categorizeNews(article.title || "", article.url || "");
      const sentimentValue = analyzeSentiment(article.title || "");
      card.dataset.sentiment = sentimentValue;
      
@@ -1505,7 +1505,7 @@ card.dataset.category = categorizeNews(article.title || "");
 
      const category = document.createElement("p");
 category.textContent =
-  "Category: " + categorizeNews(article.title || "");
+  "Category: " + categorizeNews(article.title || "", article.url || "");
 
 category.style.color = "#f0c674";
 category.style.fontSize = "13px";
