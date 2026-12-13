@@ -221,7 +221,11 @@ function summarizeNews(title) {
     [hasCrypto, hasGold, hasEconomy].filter(Boolean).length;
  
   const isSports =
-  /\b(ufc|nhl|football|cricket|basketball|hockey|wrestling|sports|goalie|championship|horse racing|boxing|snowboard|chess|tennis|golf|formula one|f1|powerlifting)\b/.test(text);
+  /\b(ufc|nhl|mlb|baseball|football|cricket|basketball|hockey|wrestling|sports|goalie|championship|horse racing|boxing|snowboard|chess|tennis|golf|formula one|f1|powerlifting)\b/.test(text);
+
+if (isSports && hasEconomy) {
+  return "Sports & Economy Brief: This headline covers both sports and economic developments.";
+}
 
 if (isSports) {
   return "Sports Brief: This headline covers a sports-related development.";
@@ -273,7 +277,7 @@ function categorizeNews(title) {
   const text = (title || "").toLowerCase();
 
   const isSports =
-    /\b(ufc|nhl|football|cricket|basketball|hockey|wrestling|sports|goalie|championship|horse racing|boxing|snowboard|chess|tennis|golf|formula one|f1|powerlifting)\b/.test(text);
+    /\b(ufc|nhl|mlb|baseball|football|cricket|basketball|hockey|wrestling|sports|goalie|championship|horse racing|boxing|snowboard|chess|tennis|golf|formula one|f1|powerlifting)\b/.test(text);
 
   const isCrime =
     /\b(steal|stealing|stolen|theft|robbery|robbed|loot|looted|burglary|burglar|arrested|police|fraud|scam)\b/.test(text);
@@ -297,7 +301,7 @@ function categorizeNews(title) {
 
   if (crypto) categories.push("Crypto");
   if (gold) categories.push("Gold");
-  if (economy && !isSports) categories.push("Economy");
+  if (economy) categories.push("Economy");
   if (geopolitics) categories.push("Geopolitics");
   if (isSports) categories.push("Sports");
   if (isCrime) categories.push("Crime & Security");
