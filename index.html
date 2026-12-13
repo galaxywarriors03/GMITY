@@ -975,20 +975,22 @@ const economy =
   return categories.length ? categories.join(" + ") : "General";
 }
 
- function analyzeSentiment(title) {
+
+function analyzeSentiment(title) {
   const text = (title || "").toLowerCase();
 
   const positive =
-    /\b(rises|rose|surges|gains|growth|record high|recovery|rally|profit|success|agreement|improves|positive|win|wins|won|victory|medal|benefit|benefits|breakthrough|stronger|improved)\b/.test(text);
+    /\b(rises|rose|surges|surged|gains|gained|growth|record high|recovery|recovers|recovered|rally|rallies|profit|profits|success|successful|agreement reached|deal reached|improves|improved|positive|wins|won|victory|medal|benefit|benefits|breakthrough|stronger|improved|rebounds|rebound|soars|soared)\b/.test(text);
 
   const negative =
-    /\b(falls|fell|drops|dropped|declines|crash|loss|losses|tanks|crisis|recession|war|conflict|inflation|weakens|weakening|negative|stealing|stolen|theft|robbery|robbed|loot|looted|defeat|fraud|scandal|decline|slump)\b/.test(text);
+    /\b(falls|fell|plunges|plunged|drops|dropped|declines|declined|crash|crashes|crashed|loss|losses|tanks|crisis|recession|war|conflict|violence|violent|beaten|beats|assault|inflation|weakens|weakened|weakening|negative|stealing|stolen|theft|robbery|robbed|loot|looted|defeat|fraud|scandal|slump|slumps|slumped|dowry|murder|kidnapping|ransomware|bankruptcy|default|layoffs|unemployment|risks|risk|exposed|investigation)\b/.test(text);
 
   if (positive && !negative) return "Positive";
   if (negative && !positive) return "Negative";
 
   return "Neutral";
 }
+
 
 function saveNewsHistory(articles) {
   const existingHistory = JSON.parse(
