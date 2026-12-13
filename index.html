@@ -61,10 +61,10 @@ footer{text-align:center;padding:25px;color:#8290a9;font-size:12px}
 </div>
  
   <div class="card">
-    <h3>Global Economic Intelligence</h3>
-    <div class="value gold">Planned</div>
-    <p class="status">Global inflation, GDP and central-bank monitoring</p>
-  </div>
+  <h3>Global Economic Intelligence</h3>
+  <div class="value green">Active</div>
+  <p class="status">Global GDP and country-wise inflation monitoring</p>
+</div>
  
 </div>
 
@@ -288,6 +288,16 @@ Gold (XAU)
     <h3>Loading inflation data...</h3>
     <p class="status">Connecting to World Bank...</p>
   </div>
+</div>
+
+ <h2>Historical Economic Trends</h2>
+
+<div class="card">
+  <h3>World GDP Growth — Historical Trend</h3>
+  <canvas id="worldGdpTrendChart"></canvas>
+  <p class="status">
+    Annual historical GDP growth • World Bank
+  </p>
 </div>
  
 <h2>GMITY Intelligence</h2>
@@ -652,6 +662,88 @@ refreshCountryGDP();
 
 refreshGlobalInflation();
 
+ async function refreshWorldGDPTrend() {
+  const canvas =
+    document.getElementById("worldGdpTrendChart");
+
+  try {
+    const response = await fetch(
+      "https://api.worldbank.org/v2/country/WLD/indicator/NY.GDP.MKTP.KD.ZG?date=2000:2025&format=json&per_page=100",
+      { cache: "no-store" }
+    );
+
+    if (!response.ok) {
+      throw new Error("World Bank service unavailable");
+    }
+
+    const data = await response.json();
+    const records = data[1] || [];
+
+    const validRecords = records
+      .filter(item => item.value !== null)
+      .sort((a, b) => Number(a.date) - Number(b.date));
+
+    if (validRecords.length === 0) {
+      throw new Error("No historical GDP data available");
+    }
+
+    if (
+      window.worldGdpTrendChart &&
+      typeof window.worldGdpTrendChart.destroy === "function"
+    ) {
+      window.worldGdpTrendChart.destroy();
+    }
+
+    window.worldGdpTrendChart = new window.Chart(canvas, {
+      type: "line",
+      data: {
+        labels: validRecords.map(item => item.date),
+        datasets: [{
+          label: "World GDP Growth (%)",
+          data: validRecords.map(
+            item => Number(item.value.toFixed(2))
+          ),
+          borderColor: "#54d6b0",
+          backgroundColor: "rgba(84, 214, 176, 0.15)",
+          fill: true,
+          tension: 0.3
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            position: "bottom"
+          }
+        },
+        scales: {
+          y: {
+            title: {
+              display: true,
+              text: "GDP Growth (%)"
+            }
+          },
+          x: {
+            title: {
+              display: true,
+              text: "Year"
+            }
+          }
+        }
+      }
+    });
+
+  } catch (error) {
+    console.error("Historical GDP error:", error);
+    canvas.insertAdjacentHTML(
+      "afterend",
+      '<p class="status">Historical GDP data could not be loaded. Please retry later.</p>'
+    );
+  }
+}
+
+refreshWorldGDPTrend();
+ 
 async function refreshExchangeRate() {
   const valueElement =
     document.getElementById("exchangeRateValue");
